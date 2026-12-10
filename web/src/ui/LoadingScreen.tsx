@@ -15,7 +15,10 @@ export default function LoadingScreen() {
   const [removed, setRemoved] = useState(false)
   const [shown, setShown] = useState(0) // number on screen
   const peak = useRef(0)
-  peak.current = Math.max(peak.current, Math.min(Math.max(progress, 0), 100))
+  peak.current = Math.max(peak.current, Math.round(Math.min(Math.max(progress, 0), 100))) // whole numbers only: fractional progress overflowed the counter
+
+  // the real loader is on screen now: drop the static copy from index.html
+  useEffect(() => document.getElementById('pre-ld')?.remove(), [])
 
   // ease the counter toward the real progress (interval, so it also runs in background tabs)
   useEffect(() => {

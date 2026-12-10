@@ -24,7 +24,15 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta name="theme-color" content="#000000" />
-    <style>/* pre-JS copy: dark so it doesn't flash white before the app loads */ body{margin:0;background:#000;color:#f4f1ea;font-family:system-ui,sans-serif} .seo-copy{max-width:720px;margin:0 auto;padding:48px 20px;line-height:1.6}</style>
+    <style>/* pre-JS copy: dark so it doesn't flash white before the app loads */ body{margin:0;background:#000;color:#f4f1ea;font-family:system-ui,sans-serif} .seo-copy{max-width:720px;margin:0 auto;padding:48px 20px;line-height:1.6}
+      /* static copy of the loading screen: covers the pre-JS text until React's LoadingScreen mounts and removes it */
+      #pre-ld{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}
+      #pre-ld .g{position:absolute;width:min(80vw,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(118,68,255,.4),transparent 65%)}
+      #pre-ld img{position:relative;width:clamp(150px,22vw,240px);height:auto;filter:drop-shadow(0 0 30px rgba(118,68,255,.6))}
+      #pre-ld .f{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(28px,6vh,56px);display:flex;align-items:flex-end;justify-content:space-between}
+      #pre-ld .n{font-size:13px;color:rgba(244,241,234,.6)}
+      #pre-ld .c{font-weight:800;font-size:clamp(64px,12vw,160px);line-height:.8;letter-spacing:-.05em;color:#fff}
+      #pre-ld .c small{font-size:.32em;margin-left:.08em;color:#b59cff}</style>
     <meta name="google-site-verification" content="DYf5djhgfvgDAnj9lzvqOASau2HjMkidM-BHeBxTN9Y" />
     <!-- Microsoft Clarity (heatmaps + session recordings) -->
     <script type="text/javascript">
@@ -210,6 +218,7 @@
     </script>
   </head>
   <body>
+    <div id="pre-ld" aria-hidden="true"><div class="g"></div><img src="./images/chrome-s.webp" alt="" fetchpriority="high" /><div class="f"><span class="n">Sulthan K S</span><span class="c">000<small>%</small></span></div></div>
     <div id="root">
       <!-- Readable copy for search engines and AI crawlers that don't run JavaScript.
            React replaces this on load. Keep in sync with the page content. -->
