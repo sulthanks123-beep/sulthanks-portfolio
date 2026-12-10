@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sulthan K S — Digital Business Card</title>
+<meta name="description" content="Digital business card of Sulthan K S, digital marketer in Dubai. Meta Ads, Google Ads and WhatsApp lead generation." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="https://aboutsulthan.vercel.app/card/" />
+<link rel="icon" href="../favicon.ico" />
+<link rel="preload" href="mr-dafoe.woff2" as="font" type="font/woff2" crossorigin />
+<meta property="og:title" content="Sulthan K S — Digital Marketer in Dubai" />
+<meta property="og:description" content="Save my contact, WhatsApp me or see my work." />
+<meta property="og:image" content="https://aboutsulthan.vercel.app/og-image.jpg" />
+<style>
+  /* same faces and palette as aboutsulthan.vercel.app */
+  @font-face{font-family:"Mr Dafoe";src:url(mr-dafoe.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Syne";src:url(syne-700.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Manrope Variable";src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+  :root{
+    --ink:#f4f1ea;--muted:rgba(244,241,234,.6);--line:rgba(244,241,234,.14);--panel:rgba(12,16,24,.72);
+    --accent:#7644ff;--accent-2:#b59cff;--deep:#5b2fe0;--live:#4ade80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#000}
+  body{min-height:100svh;color:var(--ink);font:500 15px/1.5 "Manrope Variable",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(90vmax 70vmax at 50% -20%,rgba(118,68,255,.28),transparent 60%),#000;
+    display:flex;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:400px}
+
+  /* header, as on the site */
+  .bar{display:flex;justify-content:space-between;align-items:flex-start;padding:4px 6px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .bar b{display:block;font-weight:600;letter-spacing:0;text-transform:none;font-size:13px;color:var(--ink)}
+  .clock{display:flex;align-items:center;gap:8px}
+  .clock i{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live)}
+
+  /* the pass */
+  .pass{position:relative;aspect-ratio:54/86;border-radius:30px;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(55% 40% at 50% 42%,rgba(118,68,255,.55),transparent 70%),
+      linear-gradient(180deg,#140b2e 0%,#0a0e16 62%,#05070c 100%);
+    box-shadow:0 0 0 1px var(--line) inset,0 50px 100px -30px rgba(118,68,255,.45),0 30px 60px -20px #000;
+    transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .pass::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,transparent 4%,rgba(181,156,255,.18) 7%,transparent 10%,transparent 15%,rgba(138,92,255,.3) 19%,transparent 25%,transparent 33%,rgba(181,156,255,.12) 35%,transparent 38%,transparent 62%,rgba(181,156,255,.14) 65%,transparent 68%,transparent 74%,rgba(138,92,255,.3) 80%,transparent 86%,transparent 91%,rgba(181,156,255,.16) 94%,transparent 97%);
+    filter:blur(5px);mask-image:linear-gradient(180deg,#000 5%,transparent 80%)}
+  .me{position:absolute;left:50%;bottom:21%;width:122%;height:auto;transform:translateX(-50%);z-index:1;
+    filter:drop-shadow(0 0 28px rgba(118,68,255,.45)) contrast(1.05);
+    -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 97%);mask-image:linear-gradient(180deg,#000 70%,transparent 97%)}
+  .sign{position:absolute;left:0;right:0;top:58%;z-index:2;text-align:center;pointer-events:none;
+    font:400 clamp(84px,27vw,108px)/1 "Mr Dafoe",cursive;
+    background:linear-gradient(180deg,#f2ecff 0%,#b59cff 42%,#7644ff 78%,#5b2fe0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 8px 30px rgba(118,68,255,.6));
+    clip-path:inset(-20% -5% -30% -5%);animation:write 1.6s .35s cubic-bezier(.6,.05,.3,1) both}
+  @keyframes write{from{clip-path:inset(-20% 100% -30% -5%)}}
+  .foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;gap:14px;padding:22px 20px 20px;
+    background:linear-gradient(180deg,transparent,rgba(5,7,12,.85) 45%)}
+  .id{flex:1;min-width:0}
+  h1{font:700 16px/1.2 "Syne",sans-serif}
+  .role{margin-top:5px;font-size:12.5px;color:var(--muted)}
+  .qr{width:60px;height:60px;flex:none;background:var(--ink);border-radius:12px;padding:5px}
+  .qr svg{display:block;width:100%;height:100%}
+  .light{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;
+    background:radial-gradient(45% 32% at var(--gx,50%) var(--gy,20%),rgba(181,156,255,.28),transparent 70%)}
+  .pass:hover .light,.pass.touch .light{opacity:1}
+
+  /* actions */
+  .talk{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;padding:17px;border-radius:999px;font-weight:700;font-size:16px;
+    background:linear-gradient(135deg,#8a5cff,var(--accent) 55%,var(--deep));color:#fff;
+    box-shadow:0 0 0 1px rgba(201,184,255,.35) inset,0 12px 34px -6px rgba(118,68,255,.7);transition:transform .15s,box-shadow .2s}
+  .talk:hover{box-shadow:0 0 0 1px rgba(201,184,255,.5) inset,0 16px 44px -6px rgba(118,68,255,.9)}
+  .talk:active,.pill:active{transform:scale(.98)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .pill{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px;border-radius:999px;font:600 15px/1 "Manrope Variable",sans-serif;color:var(--ink);cursor:pointer;
+    background:rgba(244,241,234,.06);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .2s,background .2s}
+  .pill:hover{border-color:rgba(181,156,255,.55);background:rgba(118,68,255,.12)}
+  .talk svg,.pill svg{width:19px;height:19px;flex:none}
+
+  .panel{margin-top:22px;padding:6px 20px;border-radius:22px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .panel h2{padding:14px 0 4px;font-size:13px;font-weight:500;color:var(--muted)}
+  .links a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .links a:last-child{border-bottom:0}
+  .links a span{transition:color .2s}
+  .links a:hover span{color:var(--accent-2)}
+  .links small{font-size:13px;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;padding:10px 0 18px;font-size:15px}
+
+  .base{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:26px;padding:0 6px}
+  .base strong{display:block;font:700 26px/1.1 "Syne",sans-serif}
+  .base span{font-size:13px;color:var(--muted)}
+  .share{padding:11px 16px;font-size:13.5px}
+  .copy{margin-top:22px;padding:0 6px;font-size:12px;color:rgba(244,241,234,.4)}
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;padding:11px 16px;border-radius:999px;background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:13.5px;transition:.3s;pointer-events:none;z-index:60}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pass{transform:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar">
+    <span><b>Sulthan K S</b>Performance marketer</span>
+    <span class="clock"><i></i><span id="clock">Dubai</span></span>
+  </header>
+
+  <section class="pass" id="pass" aria-label="Sulthan K S, digital marketer in Dubai">
+    <img class="me" src="sulthan.webp" alt="Portrait of Sulthan K S" width="720" height="763" />
+    <p class="sign" aria-hidden="true">Sulthan</p>
+    <div class="foot">
+      <div class="id">
+        <h1>Digital marketer in Dubai</h1>
+        <p class="role">Meta &amp; Google Ads specialist</p>
+      </div>
+      <div class="qr"><svg viewBox="0 0 31 31" role="img" aria-label="QR code for this card"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM10,1H11V2H10zM11,1H12V2H11zM13,1H14V2H13zM14,1H15V2H14zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM19,1H20V2H19zM20,1H21V2H20zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM9,2H10V3H9zM10,2H11V3H10zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM10,3H11V4H10zM20,3H21V4H20zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM14,4H15V5H14zM16,4H17V5H16zM19,4H20V5H19zM20,4H21V5H20zM21,4H22V5H21zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM13,5H14V6H13zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM20,5H21V6H20zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM11,6H12V7H11zM12,6H13V7H12zM15,6H16V7H15zM16,6H17V7H16zM20,6H21V7H20zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM11,8H12V9H11zM12,8H13V9H12zM18,8H19V9H18zM21,8H22V9H21zM1,9H2V10H1zM3,9H4V10H3zM5,9H6V10H5zM7,9H8V10H7zM11,9H12V10H11zM12,9H13V10H12zM13,9H14V10H13zM18,9H19V10H18zM20,9H21V10H20zM21,9H22V10H21zM25,9H26V10H25zM28,9H29V10H28zM1,10H2V11H1zM2,10H3V11H2zM3,10H4V11H3zM5,10H6V11H5zM8,10H9V11H8zM10,10H11V11H10zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM17,10H18V11H17zM18,10H19V11H18zM23,10H24V11H23zM26,10H27V11H26zM29,10H30V11H29zM6,11H7V12H6zM7,11H8V12H7zM8,11H9V12H8zM9,11H10V12H9zM11,11H12V12H11zM15,11H16V12H15zM18,11H19V12H18zM19,11H20V12H19zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM24,11H25V12H24zM25,11H26V12H25zM27,11H28V12H27zM28,11H29V12H28zM29,11H30V12H29zM1,12H2V13H1zM2,12H3V13H2zM3,12H4V13H3zM5,12H6V13H5zM13,12H14V13H13zM14,12H15V13H14zM15,12H16V13H15zM16,12H17V13H16zM18,12H19V13H18zM19,12H20V13H19zM21,12H22V13H21zM22,12H23V13H22zM28,12H29V13H28zM2,13H3V14H2zM3,13H4V14H3zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM8,13H9V14H8zM11,13H12V14H11zM12,13H13V14H12zM15,13H16V14H15zM17,13H18V14H17zM18,13H19V14H18zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM23,13H24V14H23zM24,13H25V14H24zM26,13H27V14H26zM28,13H29V14H28zM29,13H30V14H29zM1,14H2V15H1zM3,14H4V15H3zM6,14H7V15H6zM10,14H11V15H10zM11,14H12V15H11zM12,14H13V15H12zM15,14H16V15H15zM17,14H18V15H17zM18,14H19V15H18zM21,14H22V15H21zM23,14H24V15H23zM26,14H27V15H26zM29,14H30V15H29zM1,15H2V16H1zM2,15H3V16H2zM4,15H5V16H4zM5,15H6V16H5zM7,15H8V16H7zM8,15H9V16H8zM10,15H11V16H10zM13,15H14V16H13zM14,15H15V16H14zM23,15H24V16H23zM24,15H25V16H24zM26,15H27V16H26zM28,15H29V16H28zM29,15H30V16H29zM1,16H2V17H1zM2,16H3V17H2zM3,16H4V17H3zM5,16H6V17H5zM6,16H7V17H6zM10,16H11V17H10zM18,16H19V17H18zM19,16H20V17H19zM20,16H21V17H20zM23,16H24V17H23zM25,16H26V17H25zM26,16H27V17H26zM28,16H29V17H28zM2,17H3V18H2zM6,17H7V18H6zM7,17H8V18H7zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM17,17H18V18H17zM18,17H19V18H18zM21,17H22V18H21zM22,17H23V18H22zM23,17H24V18H23zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM2,18H3V19H2zM3,18H4V19H3zM5,18H6V19H5zM6,18H7V19H6zM9,18H10V19H9zM12,18H13V19H12zM14,18H15V19H14zM17,18H18V19H17zM21,18H22V19H21zM23,18H24V19H23zM26,18H27V19H26zM27,18H28V19H27zM29,18H30V19H29zM1,19H2V20H1zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM10,19H11V20H10zM11,19H12V20H11zM15,19H16V20H15zM21,19H22V20H21zM22,19H23V20H22zM23,19H24V20H23zM28,19H29V20H28zM29,19H30V20H29zM2,20H3V21H2zM3,20H4V21H3zM6,20H7V21H6zM9,20H10V21H9zM10,20H11V21H10zM12,20H13V21H12zM14,20H15V21H14zM15,20H16V21H15zM17,20H18V21H17zM18,20H19V21H18zM20,20H21V21H20zM24,20H25V21H24zM26,20H27V21H26zM28,20H29V21H28zM1,21H2V22H1zM3,21H4V22H3zM4,21H5V22H4zM7,21H8V22H7zM8,21H9V22H8zM10,21H11V22H10zM13,21H14V22H13zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM9,22H10V23H9zM11,22H12V23H11zM12,22H13V23H12zM15,22H16V23H15zM20,22H21V23H20zM21,22H22V23H21zM25,22H26V23H25zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM11,23H12V24H11zM12,23H13V24H12zM14,23H15V24H14zM17,23H18V24H17zM18,23H19V24H18zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM26,23H27V24H26zM28,23H29V24H28zM29,23H30V24H29zM1,24H2V25H1zM7,24H8V25H7zM10,24H11V25H10zM11,24H12V25H11zM12,24H13V25H12zM13,24H14V25H13zM16,24H17V25H16zM18,24H19V25H18zM21,24H22V25H21zM25,24H26V25H25zM26,24H27V25H26zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM9,25H10V26H9zM11,25H12V26H11zM12,25H13V26H12zM13,25H14V26H13zM18,25H19V26H18zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM28,25H29V26H28zM29,25H30V26H29zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM11,26H12V27H11zM12,26H13V27H12zM14,26H15V27H14zM17,26H18V27H17zM18,26H19V27H18zM20,26H21V27H20zM24,26H25V27H24zM25,26H26V27H25zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM9,27H10V28H9zM12,27H13V28H12zM14,27H15V28H14zM17,27H18V28H17zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM24,27H25V28H24zM25,27H26V28H25zM26,27H27V28H26zM29,27H30V28H29zM1,28H2V29H1zM7,28H8V29H7zM11,28H12V29H11zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM18,28H19V29H18zM19,28H20V29H19zM21,28H22V29H21zM23,28H24V29H23zM28,28H29V29H28zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM11,29H12V30H11zM12,29H13V30H12zM13,29H14V30H13zM14,29H15V30H14zM15,29H16V30H15zM18,29H19V30H18zM20,29H21V30H20zM21,29H22V30H21zM23,29H24V30H23zM25,29H26V30H25zM28,29H29V30H28zM29,29H30V30H29z" fill="#0a0e16"/></svg></div>
+    </div>
+    <div class="light" aria-hidden="true"></div>
+  </section>
+
+  <a class="talk" href="https://wa.me/971503922605" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-2L9 9.5z"/></svg>
+    WhatsApp me
+  </a>
+  <div class="two">
+    <button class="pill" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Save contact</button>
+    <a class="pill" href="tel:+971503922605"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  </div>
+
+  <section class="panel">
+    <h2>Connect</h2>
+    <nav class="links" aria-label="Connect">
+      <a href="mailto:sulthansalavudeen@gmail.com"><span>Email</span><small>sulthansalavudeen@gmail.com</small></a>
+      <a href="../"><span>Website and work</span><small>aboutsulthan.vercel.app</small></a>
+      <a href="https://share.google/tU1VPpkIisabcFRtt" target="_blank" rel="noopener"><span>Google reviews</span><small>Read or leave one</small></a>
+      <a href="https://www.linkedin.com/in/sulthan-ks/" target="_blank" rel="noopener"><span>LinkedIn</span><small>sulthan-ks</small></a>
+      <a href="https://www.instagram.com/_.sulth4n._/" target="_blank" rel="noopener"><span>Instagram</span><small>@_.sulth4n._</small></a>
+    </nav>
+  </section>
+
+  <section class="panel">
+    <h2>Services</h2>
+    <div class="svc"><span>Meta Ads</span><span>Google Ads</span><span>WhatsApp leads</span><span>E&#8209;commerce ads</span><span>Education marketing</span><span>Brand and content</span></div>
+  </section>
+
+  <div class="base">
+    <div><strong>Dubai, UAE</strong><span>From Kerala, India</span></div>
+    <button class="pill share" id="share" type="button">Share this card</button>
+  </div>
+  <p class="copy">© 2026 Sulthan K S</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var CARD='https://aboutsulthan.vercel.app/card/';
+  var toast=document.getElementById('toast');
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('on')},2200)}
+  // live Dubai time, like the site header
+  var clock=document.getElementById('clock');
+  function tick(){try{clock.textContent='Dubai · '+new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',minute:'2-digit'})}catch(e){}}
+  tick();setInterval(tick,30000);
+  // vCard: opens straight into the phone's contacts
+  document.getElementById('save').onclick=function(){
+    var v=['BEGIN:VCARD','VERSION:3.0','N:S;Sulthan K;;;','FN:Sulthan K S','TITLE:Digital Marketer',
+      'TEL;TYPE=CELL,VOICE:+971503922605','EMAIL;TYPE=INTERNET:sulthansalavudeen@gmail.com',
+      'URL:https://aboutsulthan.vercel.app/','ADR;TYPE=WORK:;;;Dubai;;;United Arab Emirates',
+      'NOTE:Meta Ads\\, Google Ads and WhatsApp lead generation in Dubai','END:VCARD'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Sulthan-K-S.vcf';
+    document.body.appendChild(a);a.click();a.remove();say('Contact file ready. Open it to add me');
+  };
+  document.getElementById('share').onclick=function(){
+    if(navigator.share){navigator.share({title:'Sulthan K S',text:'Digital marketer in Dubai',url:CARD}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(CARD).then(function(){say('Link copied')},function(){say(CARD)})}
+    else say(CARD);
+  };
+  // the pass tilts and catches violet light under a finger or pointer
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var p=document.getElementById('pass');
+  function move(e){
+    var r=p.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    p.style.setProperty('--ry',(x-.5)*10+'deg');p.style.setProperty('--rx',(.5-y)*10+'deg');
+    p.style.setProperty('--gx',x*100+'%');p.style.setProperty('--gy',y*100+'%');
+  }
+  function reset(){p.style.setProperty('--rx','0deg');p.style.setProperty('--ry','0deg');p.classList.remove('touch')}
+  p.addEventListener('pointerdown',function(e){p.classList.add('touch');move(e)});
+  p.addEventListener('pointermove',move);p.addEventListener('pointerleave',reset);p.addEventListener('pointerup',reset);p.addEventListener('pointercancel',reset);
+})();
+</script>
+</body>
+</html>
