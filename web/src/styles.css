@@ -3184,7 +3184,7 @@ html.has-cursor select {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 13px;
-  color: rgba(244, 241, 234, 0.58);
+  color: rgba(244, 241, 234, 0.75); /* lighter grey: 0.58 failed contrast on black */
 }
 
 .ft-col ul {
@@ -3226,7 +3226,7 @@ html.has-cursor select {
 .ft-sub {
   margin-top: 4px;
   font-size: 14px;
-  color: var(--muted);
+  color: rgba(244, 241, 234, 0.75); /* --muted failed contrast here */
 }
 
 .ft-time {
