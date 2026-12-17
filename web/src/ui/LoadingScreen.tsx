@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { useProgress } from '@react-three/drei'
 import { useStore } from '../store'
 
 // Full-screen loader shown until the 3D scene's files are in. The chrome S breathes in
@@ -9,7 +8,7 @@ import { useStore } from '../store'
 const S_IMG = `${import.meta.env.BASE_URL}images/chrome-s.webp`
 
 export default function LoadingScreen() {
-  const { progress } = useProgress()
+  const progress = useStore((s) => s.progress)
   const [reached, setReached] = useState(false)
   const [hiding, setHiding] = useState(false)
   const [removed, setRemoved] = useState(false)

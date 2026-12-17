@@ -1,9 +1,6 @@
 import type React from 'react'
-import { Suspense, useEffect, useRef, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import * as THREE from 'three'
-import Scene from './scene/Scene'
 // import NoiseOverlay from './ui/NoiseOverlay'
 import Resume from './ui/Resume'
 import Works from './ui/Works'
@@ -15,16 +12,8 @@ import { startSmoothScroll } from './ui/smoothScroll'
 import LoadingScreen from './ui/LoadingScreen'
 import { useStore } from './store'
 
-function Backdrop() {
-  // 点击空白处收起详情
-  const setActive = useStore((s) => s.setActive)
-  return (
-    <mesh position={[0, 0, -40]} onClick={() => setActive(null)}>
-      <planeGeometry args={[600, 300]} />
-      <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-    </mesh>
-  )
-}
+// 3D background in its own chunk so the UI isn't blocked by three.js
+const Stage = lazy(() => import('./scene/Stage'))
 
 type Lang = 'en' | 'zh'
 
@@ -227,19 +216,9 @@ export default function App() {
 
       {/* 固定的 3D 背景 */}
       <div className="scene-bg">
-        <Canvas
-          frameloop={sceneHidden ? 'never' : 'always'}
-          shadows={{ type: THREE.PCFShadowMap }}
-          dpr={[1, 1.5]}
-          camera={{ position: [0, 5, 19], fov: 39, near: 0.1, far: 500 }}
-          gl={{ antialias: false, stencil: false, depth: true, toneMapping: THREE.ACESFilmicToneMapping }}
-        >
-          <color attach="background" args={['#0a0e16']} />
-          <Suspense fallback={null}>
-            <Backdrop />
-            <Scene />
-          </Suspense>
-        </Canvas>
+        <Suspense fallback={null}>
+          <Stage hidden={sceneHidden} />
+        </Suspense>
       </div>
 
       {/* 滚动渐暗蒙层 */}
