@@ -2882,93 +2882,191 @@ html.has-cursor select {
   transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------- Loading screen (chrome S + counter) ---------- */
+/* ---------- Loading screen: the S fills, opens a portal, flies into the badge ---------- */
 .loading-screen {
-  flex-direction: column;
-  transition: opacity 0.8s ease;
+  background: transparent;
+  transition: none;
   overflow: hidden;
 }
-
-.ld-glow {
+/* a centred hole whose huge shadow is the black screen; it grows to open the page */
+.ld-portal {
   position: absolute;
-  width: min(80vw, 640px);
-  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(118, 68, 255, 0.4), transparent 65%);
-  animation: ldPulse 2.4s ease-in-out infinite;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 160vmax #000;
 }
-
-.ld-s {
-  position: relative;
-  width: clamp(150px, 22vw, 240px);
-  height: auto;
-  animation: ldFloat 2.4s ease-in-out infinite;
-  filter: drop-shadow(0 0 30px rgba(118, 68, 255, 0.6));
-}
-
-.loading-screen.is-hidden .ld-s {
-  transform: scale(1.15);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ld-foot {
+.ld-portal::after {
+  content: '';
   position: absolute;
-  left: clamp(20px, 4vw, 56px);
-  right: clamp(20px, 4vw, 56px);
-  bottom: clamp(28px, 6vh, 56px);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 184, 255, 0.9);
+  box-shadow: 0 0 40px 6px rgba(118, 68, 255, 0.75), inset 0 0 40px 6px rgba(118, 68, 255, 0.55);
+  opacity: 0;
 }
-
-.ld-name {
-  font-family: var(--font-body);
-  font-size: 13px;
-  color: rgba(244, 241, 234, 0.6);
+.ld-exit .ld-portal {
+  width: 300vmax;
+  height: 300vmax;
+  transition: width 1.15s cubic-bezier(0.7, 0, 0.2, 1), height 1.15s cubic-bezier(0.7, 0, 0.2, 1);
 }
-
+.ld-exit .ld-portal::after {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+.ld-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
 .ld-count {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 18px);
+  translate: -50% 0;
+  display: flex;
+  align-items: baseline;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(64px, 12vw, 160px);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: #fff;
   font-variant-numeric: tabular-nums;
+  transition: opacity 0.35s ease, translate 0.45s cubic-bezier(0.7, 0, 0.2, 1);
 }
-
 .ld-count small {
-  font-size: 0.32em;
-  margin-left: 0.08em;
+  font-size: 0.7em;
+  margin-left: 0.06em;
   color: #b59cff;
 }
-
-.ld-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: rgba(181, 156, 255, 0.12);
+.ld-digits {
+  display: inline-flex;
 }
-
-.ld-bar span {
+.ld-col {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+.ld-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ld-reel span {
+  height: 1em;
+  line-height: 1;
+}
+.ld-exit .ld-count {
+  opacity: 0;
+  translate: -50% -60%;
+}
+.ld-mark {
+  --p: 0;
+  position: relative;
+  width: clamp(92px, 10vw, 128px);
+  transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease;
+}
+.ld-mark img {
   display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #5b2fe0, #7644ff, #c9b8ff);
-  box-shadow: 0 0 14px rgba(118, 68, 255, 0.9);
-  transform-origin: left center;
-  transition: transform 0.2s linear;
+  width: 100%;
+  height: auto;
 }
-
-@keyframes ldPulse {
-  0%, 100% { scale: 0.9; opacity: 0.7; }
-  50% { scale: 1.08; opacity: 1; }
+/* dim, colourless S underneath; the real S is revealed from the bottom by progress */
+.ld-s-base {
+  opacity: 0.16;
+  filter: grayscale(1);
 }
-
-@keyframes ldFloat {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -10px; }
+.ld-s-fill {
+  position: absolute;
+  inset: 0;
+  /* sides and bottom open wide so the glow is never boxed in; the top edge is the fill line */
+  clip-path: inset(calc((100 - var(--p)) * 1%) -40% -40% -40%);
+  filter: drop-shadow(0 0 18px rgba(118, 68, 255, 0.7));
+  transition: clip-path 0.3s linear;
+}
+/* light line riding the fill edge */
+.ld-scan {
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  height: 2px;
+  bottom: calc(var(--p) * 1%);
+  background: linear-gradient(90deg, transparent, #c9b8ff 30%, #fff 50%, #c9b8ff 70%, transparent);
+  box-shadow: 0 0 12px 2px rgba(118, 68, 255, 0.9);
+  transition: bottom 0.3s linear, opacity 0.3s ease;
+}
+.ld-full .ld-scan,
+.ld-exit .ld-scan {
+  opacity: 0;
+}
+.ld-full .ld-s-fill,
+.ld-exit .ld-s-fill {
+  clip-path: inset(-40%);
+  animation: ldFlash 0.6s ease-out;
+}
+@keyframes ldFlash {
+  40% {
+    filter: drop-shadow(0 0 34px rgba(160, 120, 255, 1)) brightness(1.5);
+  }
+}
+.ld-mark.is-flying {
+  transform: translate(var(--fx), var(--fy)) scale(var(--fs));
+}
+/* no badge to land in (phones, scrolled page): the S grows and dissolves into the light */
+.ld-exit .ld-mark:not(.is-flying) {
+  transform: scale(2.4);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s 0.2s ease;
+}
+html.ld-landed .ld-mark {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.ld-name,
+.ld-role {
+  position: absolute;
+  bottom: clamp(24px, 5vh, 44px);
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(244, 241, 234, 0.5);
+  transition: opacity 0.3s ease;
+}
+.ld-name {
+  left: clamp(20px, 4vw, 56px);
+}
+.ld-role {
+  right: clamp(20px, 4vw, 56px);
+}
+.ld-exit .ld-name,
+.ld-exit .ld-role {
+  opacity: 0;
+}
+/* the flying S lands in the badge: show the badge straight away instead of its pop-in */
+html.ld-landed.is-entered .spin-badge {
+  animation: heroFade 0.5s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-exit .ld-portal {
+    transition: none;
+    width: 300vmax;
+    height: 300vmax;
+  }
+  .ld-exit .ld-portal::after {
+    opacity: 0;
+  }
+  .ld-reel,
+  .ld-s-fill,
+  .ld-scan {
+    transition: none;
+  }
 }
 
 /* ---------- Spinning badge (hero) ---------- */
@@ -3077,8 +3175,6 @@ html.has-cursor select {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-glow,
-  .ld-s,
   .spin-ring,
   .dubai-dot {
     animation: none;
