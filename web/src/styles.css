@@ -2882,149 +2882,52 @@ html.has-cursor select {
   transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------- Loading screen: a 3D chrome S over a name that stands up letter by letter ---------- */
+/* ---------- Loading screen: the S fills, opens a portal, flies into the badge ---------- */
 .loading-screen {
-  --ld-box: clamp(260px, 46vmin, 460px);
-  --ld-sy: 40%;
   background: transparent;
   transition: none;
   overflow: hidden;
 }
-/* a hole centred on the S whose huge shadow is the black screen; it grows to open the page */
+/* a centred hole whose huge shadow is the black screen; it grows to open the page */
 .ld-portal {
   position: absolute;
   left: 50%;
-  top: var(--ld-sy);
+  top: 50%;
   width: 0;
   height: 0;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 170vmax #000;
+  box-shadow: 0 0 0 160vmax #000;
 }
 .ld-portal::after {
   content: '';
   position: absolute;
   inset: -2px;
   border-radius: 50%;
-  border: 2px solid rgba(201, 184, 255, 0.95);
+  border: 2px solid rgba(201, 184, 255, 0.9);
   box-shadow: 0 0 40px 6px rgba(118, 68, 255, 0.75), inset 0 0 40px 6px rgba(118, 68, 255, 0.55);
   opacity: 0;
-  transition: opacity 0.25s ease;
 }
 .ld-exit .ld-portal {
-  width: 320vmax;
-  height: 320vmax;
-  transition: width 1.25s cubic-bezier(0.7, 0, 0.2, 1), height 1.25s cubic-bezier(0.7, 0, 0.2, 1);
+  width: 300vmax;
+  height: 300vmax;
+  transition: width 1.15s cubic-bezier(0.7, 0, 0.2, 1), height 1.15s cubic-bezier(0.7, 0, 0.2, 1);
 }
 .ld-exit .ld-portal::after {
   opacity: 1;
+  transition: opacity 0.2s ease;
 }
-/* light pooled behind the S */
-.loading-screen::before {
-  content: '';
+.ld-stage {
   position: absolute;
   left: 50%;
-  top: var(--ld-sy);
-  width: calc(var(--ld-box) * 2.4);
-  aspect-ratio: 1;
+  top: 50%;
   translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(118, 68, 255, 0.34), rgba(118, 68, 255, 0.08) 60%, transparent);
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-.ld-exit::before {
-  opacity: 0;
-}
-/* the giant name: each letter stands up in 3D when the progress passes its share */
-.ld-letters {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--ld-sy) + var(--ld-box) * 0.27);
-  translate: -50% 0;
-  display: flex;
-  perspective: 900px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(64px, 15.5vw, 230px);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.ld-l {
-  display: inline-block;
-  color: #f4f1ea;
-  transform-origin: 50% 100%;
-  transform: rotateX(-96deg);
-  opacity: 0;
-  /* extruded edge: stacked violet layers under the face */
-  text-shadow: 0 0.006em 0 #d9ccff, 0 0.012em 0 #c2adff, 0 0.018em 0 #a98cff, 0 0.024em 0 #9270ff, 0 0.03em 0 #7f58ff,
-    0 0.036em 0 #6c44f2, 0 0.042em 0 #5b34dc, 0 0.048em 0 #4a27bf, 0 0.07em 0.1em rgba(118, 68, 255, 0.55);
-  transition: transform 0.9s cubic-bezier(0.2, 1.45, 0.4, 1), opacity 0.35s ease;
-}
-.ld-l.up {
-  transform: none;
-  opacity: 1;
-}
-/* exit: the name falls away in a wave */
-.ld-full .ld-l,
-.ld-exit .ld-l {
-  transform: rotateX(96deg) translateY(0.08em);
-  opacity: 0;
-  transition: transform 0.55s cubic-bezier(0.55, 0, 0.8, 0.2), opacity 0.45s ease;
-  transition-delay: calc(var(--i) * 45ms);
-}
-.ld-sbox {
-  position: absolute;
-  left: 50%;
-  top: var(--ld-sy);
-  width: var(--ld-box);
-  height: var(--ld-box);
-  translate: -50% -50%;
-  transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease;
-}
-.ld-s-flat {
-  position: absolute;
-  left: 21%;
-  top: 21%;
-  width: 58%;
-  height: auto;
-  filter: drop-shadow(0 0 18px rgba(118, 68, 255, 0.6));
-  transition: opacity 0.4s ease;
-}
-.ld-s-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.ld-sbox.is-3d .ld-s-flat {
-  opacity: 0;
-}
-.ld-sbox.is-3d .ld-s-canvas {
-  opacity: 1;
-}
-.ld-sbox.is-flying {
-  transform: translate(var(--fx), var(--fy)) scale(var(--fs));
-}
-/* no badge to land in (phones, scrolled page): the S grows and dissolves into the light */
-.ld-exit .ld-sbox:not(.is-flying) {
-  transform: scale(2.2);
-  opacity: 0;
-  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s 0.2s ease;
-}
-html.ld-landed .ld-sbox {
-  opacity: 0;
-  transition: opacity 0.25s ease;
 }
 .ld-count {
   position: absolute;
   left: 50%;
-  top: calc(var(--ld-sy) - var(--ld-box) * 0.36);
-  translate: -50% -100%;
+  bottom: calc(100% + 18px);
+  translate: -50% 0;
   display: flex;
   align-items: baseline;
   font-family: var(--font-display);
@@ -3054,16 +2957,77 @@ html.ld-landed .ld-sbox {
 .ld-reel {
   display: flex;
   flex-direction: column;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ld-reel span {
   height: 1em;
   line-height: 1;
 }
-.ld-full .ld-count,
 .ld-exit .ld-count {
   opacity: 0;
-  translate: -50% -160%;
+  translate: -50% -60%;
+}
+.ld-mark {
+  --p: 0;
+  position: relative;
+  width: clamp(92px, 10vw, 128px);
+  transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease;
+}
+.ld-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* dim, colourless S underneath; the real S is revealed from the bottom by progress */
+.ld-s-base {
+  opacity: 0.16;
+  filter: grayscale(1);
+}
+.ld-s-fill {
+  position: absolute;
+  inset: 0;
+  /* sides and bottom open wide so the glow is never boxed in; the top edge is the fill line */
+  clip-path: inset(calc((100 - var(--p)) * 1%) -40% -40% -40%);
+  filter: drop-shadow(0 0 18px rgba(118, 68, 255, 0.7));
+  transition: clip-path 0.3s linear;
+}
+/* light line riding the fill edge */
+.ld-scan {
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  height: 2px;
+  bottom: calc(var(--p) * 1%);
+  background: linear-gradient(90deg, transparent, #c9b8ff 30%, #fff 50%, #c9b8ff 70%, transparent);
+  box-shadow: 0 0 12px 2px rgba(118, 68, 255, 0.9);
+  transition: bottom 0.3s linear, opacity 0.3s ease;
+}
+.ld-full .ld-scan,
+.ld-exit .ld-scan {
+  opacity: 0;
+}
+.ld-full .ld-s-fill,
+.ld-exit .ld-s-fill {
+  clip-path: inset(-40%);
+  animation: ldFlash 0.6s ease-out;
+}
+@keyframes ldFlash {
+  40% {
+    filter: drop-shadow(0 0 34px rgba(160, 120, 255, 1)) brightness(1.5);
+  }
+}
+.ld-mark.is-flying {
+  transform: translate(var(--fx), var(--fy)) scale(var(--fs));
+}
+/* no badge to land in (phones, scrolled page): the S grows and dissolves into the light */
+.ld-exit .ld-mark:not(.is-flying) {
+  transform: scale(2.4);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s 0.2s ease;
+}
+html.ld-landed .ld-mark {
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 .ld-name,
 .ld-role {
@@ -3081,8 +3045,6 @@ html.ld-landed .ld-sbox {
 .ld-role {
   right: clamp(20px, 4vw, 56px);
 }
-.ld-full .ld-name,
-.ld-full .ld-role,
 .ld-exit .ld-name,
 .ld-exit .ld-role {
   opacity: 0;
@@ -3094,15 +3056,16 @@ html.ld-landed.is-entered .spin-badge {
 @media (prefers-reduced-motion: reduce) {
   .ld-exit .ld-portal {
     transition: none;
+    width: 300vmax;
+    height: 300vmax;
   }
-  .ld-portal::after {
-    display: none;
+  .ld-exit .ld-portal::after {
+    opacity: 0;
   }
-  .ld-l,
-  .ld-full .ld-l,
-  .ld-exit .ld-l,
-  .ld-reel {
-    transition: opacity 0.3s ease;
+  .ld-reel,
+  .ld-s-fill,
+  .ld-scan {
+    transition: none;
   }
 }
 
