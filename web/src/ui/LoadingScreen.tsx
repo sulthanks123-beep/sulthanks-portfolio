@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
+import type { LoaderS } from './loader3d'
 
-// Loader: a chrome S fills with light inside a progress ring while the 3D files arrive, with a
-// rolling counter above and the services ticking past below. At 100% the finished ring becomes a
-// window onto the hero, the window opens to full screen, and the S flies into the hero badge.
+// Loader: the chrome S as a real 3D object turns in the light while a giant SULTHAN stands up
+// letter by letter as the files arrive (each letter is a share of the progress). At 100% the S
+// spins once, the letters fall away, a glowing circle opens onto the hero from the S, and the S
+// flies into the hero's spinning badge.
 // Progress comes from three's LoadingManager (via the store); the counter eases toward the
 // highest value seen so it never jumps backwards when files register in batches.
 const S_IMG = `${import.meta.env.BASE_URL}images/chrome-s.webp`
-const WORDS = ['Meta Ads', 'Google Ads', 'WhatsApp leads', 'Content that converts']
-const RING_C = 2 * Math.PI * 46 // circumference of the r=46 ring in a 100-unit viewBox
+const NAME = 'SULTHAN'
 
 function Digits({ value }: { value: number }) {
   const s = String(value)
@@ -34,13 +35,35 @@ export default function LoadingScreen() {
   const [phase, setPhase] = useState<'load' | 'full' | 'exit'>('load')
   const [removed, setRemoved] = useState(false)
   const [shown, setShown] = useState(0)
-  const [word, setWord] = useState(0)
+  const [ready3d, setReady3d] = useState(false)
   const peak = useRef(0)
-  const markRef = useRef<HTMLDivElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const s3d = useRef<LoaderS | null>(null)
   peak.current = Math.max(peak.current, Math.round(Math.min(Math.max(progress, 0), 100)))
 
   // the real loader is on screen now: drop the static copy from index.html
   useEffect(() => document.getElementById('pre-ld')?.remove(), [])
+
+  // the 3D S; the flat logo stays on screen until it is ready (or if WebGL is unavailable)
+  useEffect(() => {
+    let dead = false
+    import('./loader3d')
+      .then(({ startLoaderS }) => {
+        if (dead || !canvasRef.current) return
+        try {
+          s3d.current = startLoaderS(canvasRef.current, S_IMG, () => !dead && setReady3d(true))
+        } catch {
+          /* no WebGL: keep the flat logo */
+        }
+      })
+      .catch(() => {})
+    return () => {
+      dead = true
+      s3d.current?.dispose()
+      s3d.current = null
+    }
+  }, [])
 
   // ease the counter toward the real progress (interval, so it also runs in background tabs)
   useEffect(() => {
@@ -55,38 +78,39 @@ export default function LoadingScreen() {
   }, [])
 
   useEffect(() => {
-    const id = setInterval(() => setWord((w) => (w + 1) % WORDS.length), 1100)
-    return () => clearInterval(id)
-  }, [])
+    s3d.current?.setProgress(shown)
+  }, [shown, ready3d])
 
   useEffect(() => {
     if (progress >= 100) setReached(true)
   }, [progress])
 
-  // 100%: the ring becomes a window onto the hero, then the window opens and the S flies to the badge
+  // 100%: spin, letters fall away, the circle opens from the S and the S flies into the badge
   useEffect(() => {
     if (!reached || shown < 100) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setPhase('full')
+    if (!reduced) s3d.current?.spin()
     const t1 = setTimeout(() => {
-      const mark = markRef.current
+      const box = boxRef.current
       const target = document.querySelector('.spin-badge .spin-s')
-      if (mark) {
-        const a = mark.getBoundingClientRect()
+      if (box) {
+        const a = box.getBoundingClientRect()
         const b = target?.getBoundingClientRect()
         // fly only when the badge is actually on screen (it is hidden on phones)
         if (!reduced && b && b.width > 0 && b.top >= 0 && b.bottom <= innerHeight) {
-          mark.style.setProperty('--fx', `${b.left + b.width / 2 - (a.left + a.width / 2)}px`)
-          mark.style.setProperty('--fy', `${b.top + b.height / 2 - (a.top + a.height / 2)}px`)
-          mark.style.setProperty('--fs', String(b.width / a.width))
-          mark.classList.add('is-flying')
+          box.style.setProperty('--fx', `${b.left + b.width / 2 - (a.left + a.width / 2)}px`)
+          box.style.setProperty('--fy', `${b.top + b.height / 2 - (a.top + a.height / 2)}px`)
+          // the logo fills about 58% of its box
+          box.style.setProperty('--fs', String(b.width / (a.width * 0.58)))
+          box.classList.add('is-flying')
         }
       }
       setPhase('exit')
       useStore.getState().enter() // starts the hero opening sequence
-    }, reduced ? 100 : 620)
-    const t2 = setTimeout(() => document.documentElement.classList.add('ld-landed'), reduced ? 100 : 1700)
-    const t3 = setTimeout(() => setRemoved(true), reduced ? 800 : 1950)
+    }, reduced ? 100 : 650)
+    const t2 = setTimeout(() => document.documentElement.classList.add('ld-landed'), reduced ? 100 : 1750)
+    const t3 = setTimeout(() => setRemoved(true), reduced ? 800 : 2000)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)
@@ -97,42 +121,26 @@ export default function LoadingScreen() {
   if (removed) return null
 
   return (
-    <div className={`loading-screen ld-${phase}`} style={{ '--ld-p': shown } as React.CSSProperties} aria-hidden="true">
+    <div className={`loading-screen ld-${phase}`} aria-hidden="true">
       <div className="ld-portal" />
-      <div className="ld-stage">
-        <span className="ld-aura" />
-        <svg className="ld-ring" viewBox="0 0 100 100">
-          <defs>
-            <linearGradient id="ldRingGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#c9b8ff" />
-              <stop offset="1" stopColor="#7644ff" />
-            </linearGradient>
-          </defs>
-          <circle className="ld-ring-track" cx="50" cy="50" r="46" />
-          <circle
-            className="ld-ring-fill"
-            cx="50"
-            cy="50"
-            r="46"
-            strokeDasharray={RING_C}
-            style={{ strokeDashoffset: RING_C * (1 - shown / 100) }}
-          />
-        </svg>
-        <span className="ld-spark" />
-        <div className="ld-count">
-          <Digits value={shown} />
-          <small>%</small>
-        </div>
-        <div className="ld-mark" ref={markRef}>
-          <img className="ld-s-base" src={S_IMG} alt="" fetchPriority="high" />
-          <img className="ld-s-fill" src={S_IMG} alt="" />
-          <span className="ld-scan" />
-        </div>
-        <div className="ld-words">
-          <span key={word} className="ld-word">
-            {WORDS[word]}
+      <div className="ld-letters">
+        {NAME.split('').map((ch, i) => (
+          <span
+            key={i}
+            className={`ld-l${shown >= ((i + 1) * 100) / (NAME.length + 1) ? ' up' : ''}`}
+            style={{ '--i': i } as React.CSSProperties}
+          >
+            {ch}
           </span>
-        </div>
+        ))}
+      </div>
+      <div className={`ld-sbox${ready3d ? ' is-3d' : ''}`} ref={boxRef}>
+        <img className="ld-s-flat" src={S_IMG} alt=""/>
+        <canvas className="ld-s-canvas" ref={canvasRef} />
+      </div>
+      <div className="ld-count">
+        <Digits value={shown} />
+        <small>%</small>
       </div>
       <span className="ld-name">Sulthan K S</span>
       <span className="ld-role">Performance marketer, Dubai</span>
