@@ -26,10 +26,12 @@
     <meta name="theme-color" content="#000000" />
     <style>/* pre-JS copy: dark so it doesn't flash white before the app loads */ body{margin:0;background:#000;color:#f4f1ea;font-family:system-ui,sans-serif} .seo-copy{max-width:720px;margin:0 auto;padding:48px 20px;line-height:1.6}
       /* static copy of the loading screen: covers the pre-JS text until React's LoadingScreen mounts and removes it */
-      #pre-ld{position:fixed;inset:0;z-index:10000;background:#000;overflow:hidden}
-      #pre-ld .s{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(92px,10vw,128px)}
-      #pre-ld img{display:block;width:100%;height:auto;opacity:.16;filter:grayscale(1)}
-      #pre-ld .c{position:absolute;left:50%;bottom:calc(100% + 18px);translate:-50% 0;font-family:Syne,system-ui,sans-serif;font-weight:800;font-size:clamp(18px,1.7vw,24px);line-height:1;color:#fff}
+      #pre-ld{position:fixed;inset:0;z-index:10000;background:#000;overflow:hidden;--ld-w:clamp(92px,10vw,128px);--ld-ring:calc(var(--ld-w)*2.15)}
+      #pre-ld .st{position:absolute;left:50%;top:50%;width:0;height:0}
+      #pre-ld .st>*{position:absolute;left:50%;top:50%;translate:-50% -50%}
+      #pre-ld .rg{width:var(--ld-ring);height:var(--ld-ring);border-radius:50%;box-sizing:border-box;border:calc(var(--ld-ring)*.008) solid rgba(244,241,234,.1)}
+      #pre-ld img{display:block;width:var(--ld-w);height:auto;opacity:.16;filter:grayscale(1)}
+      #pre-ld .c{top:calc(var(--ld-ring)/-2 - 34px);font-family:Syne,system-ui,sans-serif;font-weight:800;font-size:clamp(18px,1.7vw,24px);line-height:1;color:#fff}
       #pre-ld .c small{font-size:.7em;margin-left:.06em;color:#b59cff}
       #pre-ld .n,#pre-ld .r{position:absolute;bottom:clamp(24px,5vh,44px);font-size:12px;letter-spacing:.04em;color:rgba(244,241,234,.5)}
       #pre-ld .n{left:clamp(20px,4vw,56px)}#pre-ld .r{right:clamp(20px,4vw,56px)}</style>
@@ -223,7 +225,7 @@
     </script>
   </head>
   <body>
-    <div id="pre-ld" aria-hidden="true"><div class="s"><span class="c">0<small>%</small></span><img src="./images/chrome-s.webp" alt="" fetchpriority="high" /></div><span class="n">Sulthan K S</span><span class="r">Performance marketer, Dubai</span></div>
+    <div id="pre-ld" aria-hidden="true"><div class="st"><span class="rg"></span><img src="./images/chrome-s.webp" alt="" fetchpriority="high" /><span class="c">0<small>%</small></span></div><span class="n">Sulthan K S</span><span class="r">Performance marketer, Dubai</span></div>
     <div id="root">
       <!-- Readable copy for search engines and AI crawlers that don't run JavaScript.
            React replaces this on load. Keep in sync with the page content. -->

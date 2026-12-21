@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 
-// Loader: a small chrome S fills with light from the bottom as the 3D files arrive, with a
-// rolling counter above it. At 100% the black screen opens as a circle from the S, and the
-// S flies into the hero's spinning badge, so the loader becomes part of the page.
+// Loader: a chrome S fills with light inside a progress ring while the 3D files arrive, with a
+// rolling counter above and the services ticking past below. At 100% the finished ring becomes a
+// window onto the hero, the window opens to full screen, and the S flies into the hero badge.
 // Progress comes from three's LoadingManager (via the store); the counter eases toward the
 // highest value seen so it never jumps backwards when files register in batches.
 const S_IMG = `${import.meta.env.BASE_URL}images/chrome-s.webp`
+const WORDS = ['Meta Ads', 'Google Ads', 'WhatsApp leads', 'Content that converts']
+const RING_C = 2 * Math.PI * 46 // circumference of the r=46 ring in a 100-unit viewBox
 
 function Digits({ value }: { value: number }) {
   const s = String(value)
@@ -32,6 +34,7 @@ export default function LoadingScreen() {
   const [phase, setPhase] = useState<'load' | 'full' | 'exit'>('load')
   const [removed, setRemoved] = useState(false)
   const [shown, setShown] = useState(0)
+  const [word, setWord] = useState(0)
   const peak = useRef(0)
   const markRef = useRef<HTMLDivElement>(null)
   peak.current = Math.max(peak.current, Math.round(Math.min(Math.max(progress, 0), 100)))
@@ -52,10 +55,15 @@ export default function LoadingScreen() {
   }, [])
 
   useEffect(() => {
+    const id = setInterval(() => setWord((w) => (w + 1) % WORDS.length), 1100)
+    return () => clearInterval(id)
+  }, [])
+
+  useEffect(() => {
     if (progress >= 100) setReached(true)
   }, [progress])
 
-  // 100%: flash the full S, then open the portal and fly the S into the hero badge
+  // 100%: the ring becomes a window onto the hero, then the window opens and the S flies to the badge
   useEffect(() => {
     if (!reached || shown < 100) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -76,9 +84,9 @@ export default function LoadingScreen() {
       }
       setPhase('exit')
       useStore.getState().enter() // starts the hero opening sequence
-    }, reduced ? 100 : 380)
-    const t2 = setTimeout(() => document.documentElement.classList.add('ld-landed'), reduced ? 100 : 1450)
-    const t3 = setTimeout(() => setRemoved(true), reduced ? 800 : 1700)
+    }, reduced ? 100 : 620)
+    const t2 = setTimeout(() => document.documentElement.classList.add('ld-landed'), reduced ? 100 : 1700)
+    const t3 = setTimeout(() => setRemoved(true), reduced ? 800 : 1950)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)
@@ -89,17 +97,41 @@ export default function LoadingScreen() {
   if (removed) return null
 
   return (
-    <div className={`loading-screen ld-${phase}`} aria-hidden="true">
+    <div className={`loading-screen ld-${phase}`} style={{ '--ld-p': shown } as React.CSSProperties} aria-hidden="true">
       <div className="ld-portal" />
       <div className="ld-stage">
+        <span className="ld-aura" />
+        <svg className="ld-ring" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="ldRingGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#c9b8ff" />
+              <stop offset="1" stopColor="#7644ff" />
+            </linearGradient>
+          </defs>
+          <circle className="ld-ring-track" cx="50" cy="50" r="46" />
+          <circle
+            className="ld-ring-fill"
+            cx="50"
+            cy="50"
+            r="46"
+            strokeDasharray={RING_C}
+            style={{ strokeDashoffset: RING_C * (1 - shown / 100) }}
+          />
+        </svg>
+        <span className="ld-spark" />
         <div className="ld-count">
           <Digits value={shown} />
           <small>%</small>
         </div>
-        <div className="ld-mark" ref={markRef} style={{ '--p': shown } as React.CSSProperties}>
+        <div className="ld-mark" ref={markRef}>
           <img className="ld-s-base" src={S_IMG} alt="" fetchPriority="high" />
           <img className="ld-s-fill" src={S_IMG} alt="" />
           <span className="ld-scan" />
+        </div>
+        <div className="ld-words">
+          <span key={word} className="ld-word">
+            {WORDS[word]}
+          </span>
         </div>
       </div>
       <span className="ld-name">Sulthan K S</span>
