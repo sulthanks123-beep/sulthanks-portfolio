@@ -27,6 +27,7 @@ const SERVICE_PAGES = [
   { label: 'WhatsApp leads in UAE', href: 'whatsapp-lead-generation-uae/' },
   { label: 'E-commerce ads', href: 'ecommerce-ads-dubai/' },
   { label: 'Education marketing', href: 'education-marketing-uae/' },
+  { label: 'Results', href: 'results/' },
   { label: 'Blog', href: 'blog/' },
 ]
 
