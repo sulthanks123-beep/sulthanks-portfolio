@@ -124,7 +124,7 @@ export default function App() {
   // Glass cards tilt toward the cursor (mouse only); the CSS reads --rx/--ry
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const SEL = '.ex-card, .ex-step, .ex-quote, .calc-card, .lead, .ex-contact-side'
+    const SEL = '.ex-card, .ex-step, .ex-quote, .lead, .ex-contact-side'
     let cur: HTMLElement | null = null
     const onMove = (e: PointerEvent) => {
       const el = (e.target as Element | null)?.closest?.(SEL) as HTMLElement | null

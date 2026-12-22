@@ -5,7 +5,7 @@ import { STATS, SERVICES, STEPS, CREATIVES, TESTIMONIALS, CONTACT, FAQS } from '
 import { Star, TiltedBands, ScrollBanner } from './Banners'
 import { RevealText } from './Flair'
 import Footer from './Footer'
-import BudgetCalc from './BudgetCalc'
+import AdLab from './AdLab'
 
 // Sections below Works: numbers, services, process, creatives, testimonials, contact.
 // Content lives in data/extras.ts.
@@ -529,7 +529,7 @@ export default function Extras() {
   return (
     <div className="extras">
       <TiltedBands />
-      <BudgetCalc />
+      <AdLab />
       <div className="ex-orbs" aria-hidden="true">
         <span />
         <span />
