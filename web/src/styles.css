@@ -1565,32 +1565,24 @@ canvas {
   padding: clamp(72px, 12vh, 140px) 0 0;
 }
 
-/* Slowly drifting purple glows behind the glass */
-.ex-orbs {
-  position: absolute;
-  inset: 0;
+/* Flowing silk behind the lower section (Silk.tsx): pinned to the viewport while the section
+   scrolls past, behind every card. The gradient is what shows if WebGL is unavailable. */
+.silk {
+  position: sticky;
+  top: 0;
   z-index: -1;
+  height: 100vh;
+  height: 100lvh;
+  margin: calc(-1 * clamp(72px, 12vh, 140px)) 0 -100vh;
+  margin-bottom: -100lvh;
   pointer-events: none;
+  background: radial-gradient(80% 60% at 0% 30%, rgba(90, 40, 200, 0.35), transparent 70%),
+    radial-gradient(70% 60% at 100% 70%, rgba(120, 70, 255, 0.3), transparent 70%), #05020c;
 }
 
-.ex-orbs span {
-  position: absolute;
-  width: clamp(320px, 48vw, 720px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(118, 68, 255, 0.55), rgba(118, 68, 255, 0) 68%);
-  animation: exDrift 22s ease-in-out infinite alternate;
-}
-
-.ex-orbs span:nth-child(1) { top: -6%; left: -14%; }
-.ex-orbs span:nth-child(2) { top: 24%; right: -18%; background: radial-gradient(circle, rgba(170, 90, 255, 0.45), transparent 68%); animation-duration: 28s; animation-delay: -6s; }
-.ex-orbs span:nth-child(3) { top: 52%; left: 8%; background: radial-gradient(circle, rgba(70, 60, 255, 0.42), transparent 68%); animation-duration: 25s; animation-delay: -12s; }
-.ex-orbs span:nth-child(4) { bottom: -12%; right: 4%; animation-duration: 30s; animation-delay: -3s; }
-
-@keyframes exDrift {
-  0% { translate: 0 0; scale: 1; }
-  50% { translate: 6vw -4vh; scale: 1.12; }
-  100% { translate: -4vw 5vh; scale: 0.94; }
+.silk canvas {
+  width: 100%;
+  height: 100%;
 }
 
 @keyframes exFloat {
@@ -2169,7 +2161,6 @@ canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ex-orbs span,
   .ex-stat {
     animation: none;
   }
@@ -2179,7 +2170,7 @@ canvas {
 .bn-cross {
   position: relative;
   height: clamp(200px, 26vw, 320px);
-  margin: calc(-1 * clamp(72px, 12vh, 140px)) 0 clamp(64px, 10vh, 120px);
+  margin: 0 0 clamp(64px, 10vh, 120px); /* the silk layer before it already cancels the section's top padding */
 }
 
 .bn-band {
@@ -3734,7 +3725,6 @@ html.ld-landed.is-entered .spin-badge {
 }
 
 /* performance: animate these on the GPU instead of repainting each frame */
-.ex-orbs span,
 .ex-stat,
 .bn-track,
 .spin-ring {
@@ -4781,4 +4771,50 @@ html.is-entered .spin-badge {
   white-space: normal;
   overflow-wrap: anywhere;
   line-height: 1.3;
+}
+
+/* ===================== Revamp pass ===================== */
+/* reading progress: a hairline along the foot of the floating menu */
+.fnav-progress {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 1px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, transparent, #b59cff 30%, #fff);
+  pointer-events: none;
+}
+
+/* a point of light runs round the edge of a glass card while you hover it */
+@property --bm-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.extras .glass:not(.ex-card)::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--bm-a), transparent 0 72%, rgba(181, 156, 255, 0.9) 84%, #fff 88%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .extras .glass:not(.ex-card):hover::after {
+    opacity: 1;
+    animation: bmSpin 3.2s linear infinite;
+  }
+}
+@keyframes bmSpin {
+  to {
+    --bm-a: 360deg;
+  }
 }
