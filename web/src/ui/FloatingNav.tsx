@@ -73,6 +73,7 @@ export default function FloatingNav() {
           <button type="button" data-magnetic className={`fnav-cta${active === 'Contact' ? ' is-active' : ''}`} onClick={() => go('#contact')}>
             Let's talk
           </button>
+          <span className="fnav-progress" aria-hidden="true" />
         </motion.nav>
       )}
     </AnimatePresence>

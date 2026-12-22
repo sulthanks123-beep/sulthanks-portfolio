@@ -6,6 +6,7 @@ import { Star, TiltedBands, ScrollBanner } from './Banners'
 import { RevealText } from './Flair'
 import Footer from './Footer'
 import AdLab from './AdLab'
+import Silk from './Silk'
 
 // Sections below Works: numbers, services, process, creatives, testimonials, contact.
 // Content lives in data/extras.ts.
@@ -528,14 +529,9 @@ function Contact() {
 export default function Extras() {
   return (
     <div className="extras">
+      <Silk />
       <TiltedBands />
       <AdLab />
-      <div className="ex-orbs" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
       <Stats />
       <Services />
       <Process />
