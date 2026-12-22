@@ -144,22 +144,35 @@ export default function App() {
     return () => window.removeEventListener('pointermove', onMove)
   }, [])
 
-  // Headings lean with scroll speed and settle back when scrolling stops (--lean on the root)
+  // Headings lean with scroll speed and settle back when scrolling stops. Writes --lean on the
+  // few headings only (on the root it restyled the whole page every frame) and sleeps when idle.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const heads = Array.from(document.querySelectorAll<HTMLElement>('.ex-head, .calc-title, .ft-cta-line'))
     let last = window.scrollY
     let lean = 0
+    let shown = 0
     let raf = 0
     const tick = () => {
       const y = window.scrollY
       const v = y - last // px per frame
       last = y
       lean += (Math.max(-6, Math.min(6, v * 0.18)) - lean) * 0.12
-      document.documentElement.style.setProperty('--lean', `${lean.toFixed(2)}deg`)
-      raf = requestAnimationFrame(tick)
+      if (Math.abs(lean - shown) > 0.02) {
+        shown = lean
+        heads.forEach((h) => h.style.setProperty('--lean', `${lean.toFixed(2)}deg`))
+      }
+      // keep ticking while scrolling or still settling back to upright
+      raf = v !== 0 || Math.abs(lean) > 0.02 ? requestAnimationFrame(tick) : 0
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    window.addEventListener('scroll', wake, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', wake)
+    }
   }, [])
 
   // once the loader starts to fade, mark the page so the hero's opening sequence plays
