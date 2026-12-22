@@ -1,12 +1,11 @@
 import type React from 'react'
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react'
-import { animate, motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { animate, motion, useInView } from 'framer-motion'
 import { STATS, SERVICES, STEPS, CREATIVES, TESTIMONIALS, CONTACT, FAQS } from '../data/extras'
 import { Star, TiltedBands, ScrollBanner } from './Banners'
 import { RevealText } from './Flair'
 import Footer from './Footer'
 import BudgetCalc from './BudgetCalc'
-import Silk from './Silk'
 
 // Sections below Works: numbers, services, process, creatives, testimonials, contact.
 // Content lives in data/extras.ts.
@@ -527,17 +526,16 @@ function Contact() {
 }
 
 export default function Extras() {
-  // The dark section arrives as a rounded sheet that widens to full bleed as it reaches the top
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.1'] })
-  const side = useTransform(scrollYProgress, [0, 1], [4, 0])
-  const round = useTransform(scrollYProgress, [0, 1], [56, 0])
-  const clipPath = useTransform([side, round], ([a, b]) => `inset(0 ${a}vw 0 ${a}vw round ${b}px ${b}px 0 0)`)
   return (
-    <motion.div className="extras" ref={ref} style={{ clipPath }}>
-      <Silk />
+    <div className="extras">
       <TiltedBands />
       <BudgetCalc />
+      <div className="ex-orbs" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <Stats />
       <Services />
       <Process />
@@ -547,6 +545,6 @@ export default function Extras() {
       <ScrollBanner text="Let's grow your brand" />
       <Contact />
       <Footer />
-    </motion.div>
+    </div>
   )
 }

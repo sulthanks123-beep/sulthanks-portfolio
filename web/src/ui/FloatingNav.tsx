@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useScroll } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { scrollToEl } from './smoothScroll'
 
 // Floating glass menu: appears after the hero, highlights the section in view,
@@ -16,7 +16,6 @@ const LINKS = [
 export default function FloatingNav() {
   const [visible, setVisible] = useState(false)
   const [active, setActive] = useState('About')
-  const { scrollYProgress } = useScroll()
 
   useEffect(() => {
     const onScroll = () => {
@@ -74,7 +73,6 @@ export default function FloatingNav() {
           <button type="button" data-magnetic className={`fnav-cta${active === 'Contact' ? ' is-active' : ''}`} onClick={() => go('#contact')}>
             Let's talk
           </button>
-          <motion.span className="fnav-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
         </motion.nav>
       )}
     </AnimatePresence>
