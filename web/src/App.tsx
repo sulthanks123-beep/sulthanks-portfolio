@@ -11,6 +11,7 @@ import { DubaiClock, ScrambleText, SpinBadge } from './ui/Flair'
 import { startSmoothScroll } from './ui/smoothScroll'
 import LoadingScreen from './ui/LoadingScreen'
 import { useStore } from './store'
+import { CONTACT } from './data/extras'
 
 // 3D background in its own chunk so the UI isn't blocked by three.js
 const Stage = lazy(() => import('./scene/Stage'))
@@ -36,7 +37,7 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
   })
   // 透明度在 about 顶部升到约 30vh 时归 0：起点 60%→进度 p 时顶部在 0.6×(1−p)，
   // 令 =0.3 解得 p=0.5，故 opacity 区间 [0, 0.5]
-  const blur = useTransform(scrollYProgress, [0, 0.5], ['blur(0px)', 'blur(16px)'])
+  // no blur here on purpose: a scroll-linked blur repainted this whole block every frame over the 3D
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
   // 视差：标题上升更快、字距随滚动拉开；正文上升慢一点
   const titleY = useTransform(scrollYProgress, [0, 1], [0, -96])
@@ -48,7 +49,7 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
         className="about"
         lang={lang}
         ref={aboutRef}
-        style={{ filter: blur, opacity }}
+        style={{ opacity }}
       >
         {/* 入场动画放内层，避免其 fill 锁住 opacity 覆盖外层滚动 opacity */}
         <div className="about-intro">
@@ -72,6 +73,21 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
               ))}
             </motion.p>
           ))}
+          <motion.div className="hero-cta" style={{ y: bodyY }}>
+            <a
+              className="lead-btn hero-cta-main"
+              href={`${CONTACT.whatsapp}?text=${encodeURIComponent("Hi Sulthan, I'd like a free review of my ad account.")}`}
+              target="_blank"
+              rel="noopener"
+              data-magnetic
+              onClick={() => window.gtag?.('event', 'generate_lead', { method: 'hero_cta' })}
+            >
+              Get a free ad review
+            </a>
+            <a className="hero-cta-link" href="results/">
+              See results
+            </a>
+          </motion.div>
         </div>
       </motion.div>
       <SpinBadge />

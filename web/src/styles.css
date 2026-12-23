@@ -3610,7 +3610,7 @@ html.ld-landed.is-entered .spin-badge {
   gap: 14px;
   padding: 14px 0;
   border-top: 1px solid rgba(244, 241, 234, 0.1);
-  color: rgba(244, 241, 234, 0.42);
+  color: rgba(244, 241, 234, 0.6);
   font-size: 15px;
   line-height: 1.5;
   transition: color 0.5s ease;
@@ -3621,7 +3621,7 @@ html.ld-landed.is-entered .spin-badge {
   font-size: clamp(18px, 1.7vw, 22px);
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: rgba(244, 241, 234, 0.5);
+  color: rgba(244, 241, 234, 0.66);
   transition: color 0.5s ease;
 }
 .al-step-no {
@@ -5111,5 +5111,51 @@ html.is-entered .spin-badge {
 @keyframes bmSpin {
   to {
     --bm-a: 360deg;
+  }
+}
+
+/* hero call to action: arrives after the word-by-word intro */
+.hero-cta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: clamp(18px, 2.6vh, 28px);
+  pointer-events: auto;
+}
+.hero-cta-main {
+  flex: none;
+  width: auto;
+  min-height: 50px;
+  padding: 0 26px;
+  font-size: 15px;
+  text-decoration: none;
+}
+.hero-cta-link {
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(181, 156, 255, 0.6);
+}
+.hero-cta-link:hover {
+  text-decoration-color: #fff;
+}
+html:not(.is-entered) .hero-cta {
+  opacity: 0;
+}
+html.is-entered .hero-cta {
+  animation: heroFade 0.8s 2.6s ease both; /* after the last intro word lands (~38 words x 35ms + 1.05s) */
+}
+@media (max-width: 640px) {
+  .hero-cta {
+    gap: 16px;
+  }
+  .hero-cta-main {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 14px;
   }
 }
