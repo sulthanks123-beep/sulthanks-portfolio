@@ -113,73 +113,6 @@ canvas {
   background: linear-gradient(to top, rgba(9, 33, 22, 0.5) 0%, rgba(9, 33, 22, 0) 100%);
 }
 
-.scroll-cue {
-  margin-top: 3vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  font-size: 10px;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--muted);
-  pointer-events: none;
-}
-
-.scroll-cue-label {
-  animation: cueLabelPulse 2.4s ease-in-out infinite;
-}
-
-/* 竖向轨道 + 循环向下流动的光点 */
-.scroll-cue-track {
-  position: relative;
-  width: 1px;
-  height: 44px;
-  overflow: hidden;
-  background: linear-gradient(rgba(244, 241, 234, 0.28), rgba(244, 241, 234, 0.04));
-}
-
-.scroll-cue-dot {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 3px;
-  height: 9px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: #ffd9b3;
-  box-shadow: 0 0 6px rgba(255, 217, 179, 0.8);
-  animation: cueDot 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-@keyframes cueDot {
-  0% {
-    transform: translateY(-10px);
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  75% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(44px);
-    opacity: 0;
-  }
-}
-
-@keyframes cueLabelPulse {
-  0%,
-  100% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* ---------- 首屏装饰画框 + 角标元数据 ---------- */
 .hero-chrome {
   --m: clamp(16px, 2.4vh, 30px);
   position: fixed;
@@ -281,7 +214,8 @@ canvas {
 .about-title {
   font-family: 'Mr Dafoe', var(--font-display);
   font-weight: 400;
-  font-size: clamp(48px, 8.4vw, 112px);
+  /* capped by height too: on wide, short screens the text block otherwise climbs over the face */
+  font-size: clamp(48px, min(8.4vw, 12vh), 112px);
   line-height: 1;
   letter-spacing: 0;
   text-shadow: 0 6px 40px rgba(118, 68, 255, 0.55);
@@ -294,9 +228,15 @@ canvas {
   max-width: min(620px, 88vw);
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: clamp(14px, 1.15vw, 17px);
+  font-size: clamp(14px, min(1.15vw, 2.2vh), 17px);
   line-height: 1.6;
   color: var(--ink);
+}
+@media (min-width: 900px) and (max-height: 780px) {
+  /* short desktop screens: fewer, wider lines keep the block under the chin */
+  .about-body {
+    max-width: min(780px, 88vw);
+  }
 }
 
 /* 正文内 ZOOOP 链接：容器是 pointer-events:none，链接需单独开启可点 */
@@ -4113,9 +4053,7 @@ html:not(.is-entered) .about-body,
 html:not(.is-entered) .hero-frame,
 html:not(.is-entered) .hero-mark,
 html:not(.is-entered) .hero-meta,
-html:not(.is-entered) .spin-badge,
-html:not(.is-entered) .scroll-cue-label,
-html:not(.is-entered) .scroll-cue-track {
+html:not(.is-entered) .spin-badge {
   opacity: 0;
 }
 .about-intro {
@@ -4138,10 +4076,6 @@ html.is-entered .hero-meta {
 }
 html.is-entered .spin-badge {
   animation: heroBadge 1.2s 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-html.is-entered .scroll-cue-label,
-html.is-entered .scroll-cue-track {
-  animation: heroFade 1s 1.6s ease both;
 }
 @keyframes heroTitleIn {
   from {
@@ -4184,9 +4118,7 @@ html.is-entered .scroll-cue-track {
   html.is-entered .hero-frame,
   html.is-entered .hero-mark,
   html.is-entered .hero-meta,
-  html.is-entered .spin-badge,
-  html.is-entered .scroll-cue-label,
-  html.is-entered .scroll-cue-track {
+  html.is-entered .spin-badge {
     animation: heroFade 0.6s ease both;
   }
 }
@@ -4279,24 +4211,9 @@ html.is-entered .hero-sweep {
     transform: translateX(100%);
   }
 }
-/* the scroll line draws itself down */
-html.is-entered .scroll-cue-track {
-  animation: heroLine 1s 1.9s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-@keyframes heroLine {
-  from {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html.is-entered .scene-bg,
-  html.is-entered .about-body .hw,
-  html.is-entered .scroll-cue-track {
+  html.is-entered .about-body .hw {
     animation: heroFade 0.6s ease both;
   }
   html.is-entered .hero-sweep {
@@ -5157,5 +5074,13 @@ html.is-entered .hero-cta {
     min-height: 46px;
     padding: 0 20px;
     font-size: 14px;
+  }
+}
+@media (min-width: 900px) and (max-height: 780px) {
+  .hero-cta {
+    margin-top: 12px;
+  }
+  .hero-cta-main {
+    min-height: 44px;
   }
 }

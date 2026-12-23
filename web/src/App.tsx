@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 // import NoiseOverlay from './ui/NoiseOverlay'
 import Resume from './ui/Resume'
 import Works from './ui/Works'
@@ -27,7 +27,7 @@ const ABOUT = {
 }
 const COPY = { en: ABOUT, zh: ABOUT }
 
-function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number> }) {
+function Hero({ lang }: { lang: Lang }) {
   const { title, paragraphs } = COPY[lang]
   const aboutRef = useRef(null)
   // 触发起点提前：about 顶部位于视口 60% 处即开始（offset[0] 进度 0），到达顶部为进度 1
@@ -92,12 +92,6 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
       </motion.div>
       <SpinBadge />
       <div className="hero-sweep" aria-hidden="true" />
-      <motion.div className="scroll-cue" style={{ opacity: cueOpacity }} aria-hidden="true">
-        <span className="scroll-cue-label">{lang === 'en' ? 'SCROLL' : '向下滚动'}</span>
-        <span className="scroll-cue-track">
-          <span className="scroll-cue-dot" />
-        </span>
-      </motion.div>
     </section>
   )
 }
@@ -229,7 +223,6 @@ export default function App() {
   // 滚动渐暗：离开首屏后压暗 3D 场景，保证履历文字可读
   const scrimOpacity = useTransform(scrollY, [0, 520], [0, 0.4])
   // 首屏滚动提示随之淡出
-  const cueOpacity = useTransform(scrollY, [0, 160], [1, 0])
   // 首屏底部渐变底色：开始滑动后淡出
   const heroGradientOpacity = useTransform(scrollY, [0, 240], [1, 0])
   // 磨砂右轨：进入履历区后淡入（首屏不磨砂）
@@ -302,7 +295,7 @@ export default function App() {
 
       {/* 可滚动内容 */}
       <main className="content">
-        <Hero lang={lang} cueOpacity={cueOpacity} />
+        <Hero lang={lang} />
         <Resume lang={lang} />
         <Works lang={lang} innerRef={worksRef} />
         <Extras />
