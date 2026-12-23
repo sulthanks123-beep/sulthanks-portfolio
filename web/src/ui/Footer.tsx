@@ -29,6 +29,8 @@ const SERVICE_PAGES = [
   { label: 'Education marketing', href: 'education-marketing-uae/' },
   { label: 'Results', href: 'results/' },
   { label: 'Blog', href: 'blog/' },
+  { label: 'About Sulthan', href: 'about-sulthan/' },
+  { label: 'Sitemap', href: 'sitemap/' },
 ]
 
 const go = (sel: string) => {

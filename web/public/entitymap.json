@@ -1,0 +1,140 @@
+{
+  "_about": "Entity map for aboutsulthan.vercel.app: the people, organisations, services and topics this site is about, and the page that covers each. Mirrors the schema.org JSON-LD on the home page. Updated 2026-12-23.",
+  "primaryEntity": {
+    "id": "https://aboutsulthan.vercel.app/#person",
+    "type": "Person",
+    "name": "Sulthan K S",
+    "description": "Freelance performance marketer and Head of Digital Marketing at Al Aseel Business Hub, based in Dubai, UAE; from Kerala, India.",
+    "url": "https://aboutsulthan.vercel.app/",
+    "factsPage": "https://aboutsulthan.vercel.app/about-sulthan/",
+    "location": "Dubai, United Arab Emirates",
+    "homeRegion": "Kerala, India",
+    "contact": {
+      "phone": "+971503922605",
+      "whatsapp": "https://wa.me/971503922605",
+      "email": "sulthansalavudeen@gmail.com"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/sulthan-ks/",
+      "https://share.google/tU1VPpkIisabcFRtt",
+      "https://www.instagram.com/_.sulth4n._/",
+      "https://medium.com/@sulthanks123",
+      "https://www.quora.com/profile/Sulthan-K-S",
+      "https://contra.com/sulthan_ks_da1rx9r7",
+      "https://www.behance.net/sulthanks"
+    ]
+  },
+  "organizations": [
+    {
+      "name": "Al Aseel Business Hub",
+      "relation": "employer",
+      "role": "Head of Digital Marketing",
+      "since": "2026-03",
+      "location": "Dubai, UAE",
+      "page": "https://aboutsulthan.vercel.app/results/#al-aseel"
+    },
+    {
+      "name": "Dotin Digital Academy",
+      "relation": "former employer and client; studied there",
+      "role": "Digital marketing trainer and mentor",
+      "from": "2024-01",
+      "to": "2026-03",
+      "page": "https://aboutsulthan.vercel.app/results/#dotin"
+    },
+    {
+      "name": "WayHomes",
+      "relation": "client",
+      "page": "https://aboutsulthan.vercel.app/results/#wayhomes"
+    },
+    {
+      "name": "Offenso Hackers Academy",
+      "relation": "client",
+      "page": "https://aboutsulthan.vercel.app/results/#offenso"
+    },
+    {
+      "name": "MES Asmabi College, Kodungallur",
+      "relation": "alma mater"
+    }
+  ],
+  "services": [
+    {
+      "name": "Meta Ads management",
+      "areaServed": "Dubai, UAE",
+      "page": "https://aboutsulthan.vercel.app/meta-ads-dubai/",
+      "arabicPage": "https://aboutsulthan.vercel.app/ar/meta-ads-dubai/"
+    },
+    {
+      "name": "Google Ads management",
+      "areaServed": "Dubai, UAE",
+      "page": "https://aboutsulthan.vercel.app/google-ads-dubai/",
+      "arabicPage": "https://aboutsulthan.vercel.app/ar/google-ads-dubai/"
+    },
+    {
+      "name": "WhatsApp lead generation",
+      "areaServed": "UAE",
+      "page": "https://aboutsulthan.vercel.app/whatsapp-lead-generation-uae/",
+      "arabicPage": "https://aboutsulthan.vercel.app/ar/whatsapp-lead-generation-uae/"
+    },
+    {
+      "name": "E-commerce and Shopify ads",
+      "areaServed": "Dubai, UAE",
+      "page": "https://aboutsulthan.vercel.app/ecommerce-ads-dubai/",
+      "arabicPage": "https://aboutsulthan.vercel.app/ar/ecommerce-ads-dubai/"
+    },
+    {
+      "name": "Education and admission marketing",
+      "areaServed": "UAE",
+      "page": "https://aboutsulthan.vercel.app/education-marketing-uae/",
+      "arabicPage": "https://aboutsulthan.vercel.app/ar/education-marketing-uae/"
+    }
+  ],
+  "pricing": {
+    "management": "From AED 2,000 per month (Meta or Google); from AED 3,500 per month for both",
+    "terms": "Month to month; ad budget paid to Meta or Google directly",
+    "source": "https://aboutsulthan.vercel.app/meta-ads-dubai/"
+  },
+  "topics": [
+    {
+      "name": "Cost of WhatsApp leads in the UAE",
+      "page": "https://aboutsulthan.vercel.app/blog/whatsapp-leads-cost-uae/"
+    },
+    {
+      "name": "Cost of Meta Ads in Dubai",
+      "page": "https://aboutsulthan.vercel.app/blog/meta-ads-cost-dubai/"
+    },
+    {
+      "name": "Click-to-WhatsApp ads",
+      "page": "https://aboutsulthan.vercel.app/whatsapp-lead-generation-uae/"
+    },
+    {
+      "name": "Performance marketing",
+      "page": "https://aboutsulthan.vercel.app/"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "AED 2.28–7.74 per new WhatsApp conversation",
+      "context": "Al Aseel Business Hub, Dubai, Meta Ads, 2026",
+      "source": "https://aboutsulthan.vercel.app/results/#al-aseel"
+    },
+    {
+      "claim": "₹6.5M in store sales from 13,362 orders",
+      "context": "WayHomes, Shopify, India, Meta Ads, Apr 2025–Oct 2026",
+      "source": "https://aboutsulthan.vercel.app/results/#wayhomes"
+    },
+    {
+      "claim": "35.9M impressions and 8.66M people reached; 14.39% Google Search click-through rate",
+      "context": "Dotin Digital Academy, Kerala, Aug 2023–Jul 2025",
+      "source": "https://aboutsulthan.vercel.app/results/#dotin"
+    },
+    {
+      "claim": "979,085 Snapchat impressions across 8 campaigns",
+      "context": "Offenso Hackers Academy",
+      "source": "https://aboutsulthan.vercel.app/results/#offenso"
+    },
+    {
+      "claim": "Paid ads for 20+ brands in the UAE and India since 2022",
+      "source": "https://aboutsulthan.vercel.app/about-sulthan/"
+    }
+  ]
+}
