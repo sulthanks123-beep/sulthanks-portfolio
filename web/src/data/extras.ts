@@ -1,10 +1,5 @@
 // Content for the sections below Works (Extras.tsx). Pure data: edit here, not in the component.
 
-export interface Stat {
-  value: string
-  label: string
-}
-
 export interface Service {
   title: string
   body: string
@@ -30,11 +25,54 @@ export interface Testimonial {
   role: string
 }
 
-export const STATS: Stat[] = [
-  { value: '₹6.5M', label: 'in store sales for a D2C client I run ads for' },
-  { value: '35.9M', label: 'ad impressions delivered for one education brand' },
-  { value: '14.4%', label: 'Google Search click-through rate' },
-  { value: '20+', label: 'brands across six industries' },
+// Home-page case studies. Every figure matches public/results/index.html; keep them in sync.
+export interface Case {
+  id: string // anchor on the results page
+  client: string
+  meta: string
+  value: string
+  valueLabel: string
+  story: string
+  facts: string[]
+}
+
+export const CASES: Case[] = [
+  {
+    id: 'al-aseel',
+    client: 'Al Aseel Business Hub',
+    meta: 'Business setup, Dubai · Meta Ads · 2026',
+    value: 'AED 2.28',
+    valueLabel: 'per new WhatsApp conversation, at best',
+    story: 'Click-to-WhatsApp ads send interested people straight into a chat with the sales team, so there is no form to abandon.',
+    facts: ['AED 2.28–7.74 per chat', 'English and Malayalam ads', 'Run in-house'],
+  },
+  {
+    id: 'wayhomes',
+    client: 'WayHomes',
+    meta: 'Shopify store, India · Meta Ads · Apr 2025–Oct 2026',
+    value: '₹6.5M',
+    valueLabel: 'in store sales from 13,362 orders',
+    story: 'For a knife launch I split the budget into six campaigns by region and language, each with its own creative.',
+    facts: ['293 launch purchases', '₹45–75 per purchase', '772 checkouts'],
+  },
+  {
+    id: 'dotin',
+    client: 'Dotin Digital Academy',
+    meta: 'Education, Kerala · Meta and Google · Aug 2023–Jul 2025',
+    value: '35.9M',
+    valueLabel: 'ad impressions across 88 Meta campaigns',
+    story: 'Admission campaigns on Meta for reach, and Google Search ads that held the very top position 59% of the time.',
+    facts: ['8.66M people reached', '14.39% Search click-through', '1,393 Search clicks'],
+  },
+  {
+    id: 'offenso',
+    client: 'Offenso Hackers Academy',
+    meta: 'Training academy · Snapchat Ads',
+    value: '979K',
+    valueLabel: 'Snapchat impressions across 8 campaigns',
+    story: "Video ads featuring the academy's own students and trainers instead of stock footage.",
+    facts: ['₹0.13–0.31 per 15-second view', '8 campaigns'],
+  },
 ]
 
 export const SERVICES: Service[] = [
@@ -86,7 +124,11 @@ export const FAQS: { q: string; a: string }[] = [
 export const CREATIVES: Creative[] = []
 
 // Only real client quotes. The section stays hidden while this list is empty.
-export const TESTIMONIALS: Testimonial[] = []
+export const TESTIMONIALS: Testimonial[] = [
+  { quote: 'We received quality leads through his Meta Ads campaigns. Thank you for your great support.', name: 'Koottan Hotel', role: 'Google review' },
+  { quote: 'Sulthan K S was very helpful and provided excellent guidance with our campaigns.', name: 'Nima Paravin', role: 'Google review' },
+  { quote: 'He was helpful, explained everything clearly, and guided us in the right direction.', name: 'Shahir Ak Shahir', role: 'Google review' },
+]
 
 export const CONTACT = {
   email: 'sulthansalavudeen@gmail.com',

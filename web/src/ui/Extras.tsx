@@ -1,11 +1,10 @@
 import type React from 'react'
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react'
 import { animate, motion, useInView } from 'framer-motion'
-import { STATS, SERVICES, STEPS, CREATIVES, TESTIMONIALS, CONTACT, FAQS } from '../data/extras'
+import { CASES, SERVICES, STEPS, CREATIVES, TESTIMONIALS, CONTACT, FAQS } from '../data/extras'
 import { Star, TiltedBands, ScrollBanner } from './Banners'
 import { RevealText } from './Flair'
 import Footer from './Footer'
-import AdLab from './AdLab'
 import Silk from './Silk'
 
 // Sections below Works: numbers, services, process, creatives, testimonials, contact.
@@ -61,15 +60,38 @@ function Heading({ title }: { title: string }) {
   )
 }
 
-function Stats() {
+// Case studies: one row per client, a big number that counts up, a short story, then the facts
+function Cases() {
   return (
-    <section className="ex-section ex-stats" aria-label="Results">
-      {STATS.map((s, i) => (
-        <motion.div key={s.label} className="ex-stat glass" onPointerMove={spot} style={{ animationDelay: `${i * -1.4}s` }} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}>
-          <CountUp value={s.value} />
-          <span className="ex-stat-label">{s.label}</span>
-        </motion.div>
-      ))}
+    <section className="ex-section ex-cases" id="case-studies">
+      <Heading title="Case studies" />
+      <div className="cs-list">
+        {CASES.map((c, i) => (
+          <motion.a
+            key={c.id}
+            className="cs-row"
+            href={`results/#${c.id}`}
+            {...reveal}
+            transition={{ ...reveal.transition, delay: (i % 2) * 0.06 }}
+          >
+            <div className="cs-num">
+              <CountUp value={c.value} />
+              <span className="cs-num-label">{c.valueLabel}</span>
+            </div>
+            <div className="cs-body">
+              <p className="cs-meta">{c.meta}</p>
+              <h3 className="cs-client">{c.client}</h3>
+              <p className="cs-story">{c.story}</p>
+              <ul className="cs-facts">
+                {c.facts.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <span className="cs-more">Read the case study</span>
+            </div>
+          </motion.a>
+        ))}
+      </div>
     </section>
   )
 }
@@ -531,8 +553,7 @@ export default function Extras() {
     <div className="extras">
       <Silk />
       <TiltedBands />
-      <AdLab />
-      <Stats />
+      <Cases />
       <Services />
       <Process />
       <Faq />

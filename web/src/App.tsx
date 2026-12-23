@@ -158,7 +158,7 @@ export default function App() {
   // few headings only (on the root it restyled the whole page every frame) and sleeps when idle.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const heads = Array.from(document.querySelectorAll<HTMLElement>('.ex-head, .calc-title, .ft-cta-line'))
+    const heads = Array.from(document.querySelectorAll<HTMLElement>('.ex-head, .ft-cta-line'))
     let last = window.scrollY
     let lean = 0
     let shown = 0
