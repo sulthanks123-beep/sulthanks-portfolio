@@ -1,6 +1,6 @@
-import { Suspense, useEffect, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { PerformanceMonitor, useProgress } from '@react-three/drei'
+import { Suspense, useEffect } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
+import { useProgress } from '@react-three/drei'
 import * as THREE from 'three'
 import Scene from './Scene'
 import { useStore } from '../store'
@@ -25,29 +25,59 @@ function ProgressBridge() {
   return null
 }
 
-// Render resolution steps down when the device can't hold its refresh rate, and back up when
-// it can. Only the canvas resolution changes; the character, camera and effects are untouched.
-const DPR_STEPS = [0.75, 1, 1.25, 1.5]
+// Frame pacing. The scene used to redraw at the screen's full refresh rate (144-200 times a
+// second on fast screens) even when nothing moved. Now it draws at full rate only while
+// something can change: scrolling, the pointer (it tilts the camera), resizing, and the intro.
+// Otherwise ~24fps, which is the backdrop grain's own refresh rate, so idle frames look the same.
+const IDLE_FPS = 24
+const SETTLE_MS = 2500 // camera damping and focus settle within ~2s of the last input
+const INTRO_MS = 8000 // loader fade, avatar scale-up and the light bands sweeping in
+
+function Pacer() {
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => {
+    let activeUntil = performance.now() + INTRO_MS
+    let last = 0
+    let raf = 0
+    const wake = () => {
+      activeUntil = Math.max(activeUntil, performance.now() + SETTLE_MS)
+    }
+    const tick = (t: number) => {
+      if (t < activeUntil || t - last >= 1000 / IDLE_FPS) {
+        last = t
+        invalidate()
+      }
+      // must come after invalidate(): the other way round, r3f only draws every second frame
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    const unsub = useStore.subscribe((s, prev) => {
+      if (s.entered !== prev.entered) activeUntil = performance.now() + INTRO_MS
+    })
+    const evs = ['scroll', 'pointermove', 'pointerdown', 'wheel', 'touchmove', 'keydown', 'resize'] as const
+    evs.forEach((e) => window.addEventListener(e, wake, { passive: true }))
+    return () => {
+      cancelAnimationFrame(raf)
+      unsub()
+      evs.forEach((e) => window.removeEventListener(e, wake))
+    }
+  }, [invalidate])
+  return null
+}
 
 export default function Stage({ hidden }: { hidden: boolean }) {
-  const [step, setStep] = useState(DPR_STEPS.length - 1)
   return (
     <>
       <ProgressBridge />
       <Canvas
-        frameloop={hidden ? 'never' : 'always'}
-        shadows={{ type: THREE.PCFShadowMap }}
-        dpr={Math.min(DPR_STEPS[step], window.devicePixelRatio || 1)}
+        frameloop={hidden ? 'never' : 'demand'}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 5, 19], fov: 39, near: 0.1, far: 500 }}
         gl={{ antialias: false, stencil: false, depth: true, toneMapping: THREE.ACESFilmicToneMapping }}
       >
         <color attach="background" args={['#0a0e16']} />
-        <PerformanceMonitor
-          onDecline={() => setStep((s) => Math.max(0, s - 1))}
-          onIncline={() => setStep((s) => Math.min(DPR_STEPS.length - 1, s + 1))}
-          flipflops={4}
-          onFallback={() => setStep(1)}
-        />
+        {/* no PerformanceMonitor: it reads the slower idle frame rate as lag and would cut resolution */}
+        <Pacer />
         <Suspense fallback={null}>
           <Backdrop />
           <Scene />

@@ -136,35 +136,6 @@ function GradientBackground() {
   )
 }
 
-// 所有光源（HDRI 环境 + 半球 + 主/补方向光）
-function Lights() {
-  const c = {
-    hemiIntensity: 1.15,
-    hemiSky: '#ffffff',
-    hemiGround: '#404040',
-    keyIntensity: 2.35,
-    keyColor: '#ffd9c6',
-    keyPos: [5, 8, 5] as [number, number, number],
-    fillIntensity: 2.25,
-    fillColor: '#9fc6ff',
-    fillPos: [-5, 4, -4] as [number, number, number],
-  }
-
-  return (
-    <>
-      <hemisphereLight args={[c.hemiSky, c.hemiGround, c.hemiIntensity]} />
-      <directionalLight
-        position={c.keyPos}
-        intensity={c.keyIntensity}
-        color={c.keyColor}
-        castShadow
-        shadow-mapSize={[2048, 2048]}
-      />
-      <directionalLight position={c.fillPos} intensity={c.fillIntensity} color={c.fillColor} />
-    </>
-  )
-}
-
 // me.glb：模型 + glb 自带相机动画（滚动分 5 段擦除）+ 自动对焦 + 眼睛跟随
 function Man2({
   focusRef,
@@ -218,10 +189,6 @@ function Man2({
     let glbCam: any = null
     let focusNode: any = null
     clone.traverse((o: any) => {
-      if (o.isMesh) {
-        o.castShadow = true
-        o.receiveShadow = true
-      }
       if (o.isCamera) glbCam = o
       // 首页锚点：兼容旧名 focus-start 与 intro3d 统一命名 focus-0
       if (o.name === 'focus-start' || o.name === 'focus-0') startPoint = o
@@ -287,6 +254,7 @@ function Man2({
   const avatar = useMemo(() => {
     avatarTex.colorSpace = THREE.SRGBColorSpace
     avatarTex.anisotropy = 4
+    // unlit on purpose: the art has its light painted in, so the scene needs no lights or shadow map
     const mat = new THREE.MeshBasicMaterial({
       map: avatarTex,
       transparent: true,
@@ -631,6 +599,21 @@ function Post2({
   }
 
   const dofRef = useRef<any>(null)
+  // Depth of field is most of the frame cost. Wide screens blur at 300px tall instead of 480
+  // (looks the same); portrait phones keep 480, where the difference would start to show.
+  const dofHeight = useMemo(() => (window.innerWidth > window.innerHeight ? 300 : 480), [])
+  // The library keeps the already-blurred far layer at full resolution; blur resolution is enough.
+  useEffect(() => {
+    const e = dofRef.current
+    if (!e) return
+    const setSize = e.setSize.bind(e)
+    const shrinkFar = () => e.renderTargetFar.setSize(e.resolution.width, e.resolution.height)
+    e.setSize = (w: number, h: number) => {
+      setSize(w, h)
+      shrinkFar()
+    }
+    shrinkFar()
+  }, [])
   useFrame(() => {
     const e = dofRef.current
     if (!e) return
@@ -660,7 +643,7 @@ function Post2({
           target={[0, 1.3, 0]}
           worldFocusRange={post.focusRange}
           bokehScale={post.focusBokeh}
-          height={480}
+          height={dofHeight}
         />
       ) : null) as any}
       <Bloom
@@ -686,7 +669,6 @@ export default function Scene() {
       <GradientBackground />
 
       <Suspense fallback={null}>
-        <Lights />
         <Man2 focusRef={focusRef} frameRef={frameRef} dofBokehRef={dofBokehRef} dofRangeRef={dofRangeRef} />
       </Suspense>
 

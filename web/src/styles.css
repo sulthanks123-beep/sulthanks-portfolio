@@ -235,7 +235,7 @@ canvas {
 @media (min-width: 900px) and (max-height: 780px) {
   /* short desktop screens: fewer, wider lines keep the block under the chin */
   .about-body {
-    max-width: min(780px, 88vw);
+    max-width: min(780px, 60vw); /* clear of the round badge */
   }
 }
 
