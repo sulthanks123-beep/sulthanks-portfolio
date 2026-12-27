@@ -142,6 +142,7 @@ footer a { color: var(--muted); }
 .quotes blockquote { margin: 0 0 10px; color: var(--ink); }
 .quotes p { margin: 0; font-size: 14px; color: var(--muted); }
 .table-wrap.fit table { min-width: 0; }
+@media (max-width: 560px) { .table-wrap.fit th, .table-wrap.fit td { padding: 10px 9px; font-size: 14px; } .table-wrap.fit th { font-size: 11px; } }
 @media (max-width: 560px) {
   .table-wrap.stack table { min-width: 0; }
   .table-wrap.stack thead { display: none; }

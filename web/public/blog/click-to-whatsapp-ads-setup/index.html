@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Google tag (Google Analytics) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3B0C7GRZFZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3B0C7GRZFZ');
+      // count WhatsApp, call and email link clicks as leads
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href');
+        var m = h.indexOf('wa.me') > -1 ? 'whatsapp' : h.indexOf('tel:') === 0 ? 'phone' : h.indexOf('mailto:') === 0 ? 'email' : '';
+        if (m) gtag('event', 'generate_lead', { method: m });
+      });
+    </script>
+    <!-- Microsoft Clarity (heatmaps + session recordings) -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "z9dxc50y9x");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Set Up Click-to-WhatsApp Ads: Step by Step (UAE)</title>
+    <meta name="description" content="Set up a click-to-WhatsApp ad in Meta Ads Manager: linking your number, the right objective, the first message, budget and tracking which chats become sales." />
+    <link rel="canonical" href="https://aboutsulthan.vercel.app/blog/click-to-whatsapp-ads-setup/" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sulthan K S" />
+    <meta property="og:title" content="How to Set Up Click-to-WhatsApp Ads: Step by Step (UAE)" />
+    <meta property="og:description" content="Set up a click-to-WhatsApp ad in Meta Ads Manager: linking your number, the right objective, the first message, budget and tracking which chats become sales." />
+    <meta property="og:url" content="https://aboutsulthan.vercel.app/blog/click-to-whatsapp-ads-setup/" />
+    <meta property="og:image" content="https://aboutsulthan.vercel.app/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&amp;family=Syne:wght@700;800&amp;display=swap" />
+    <link rel="stylesheet" href="../../services.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to set up click-to-WhatsApp ads, step by step",
+      "description": "Set up a click-to-WhatsApp ad in Meta Ads Manager: linking your number, the right objective, the first message, budget and tracking which chats become sales.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "image": "https://aboutsulthan.vercel.app/og-image.jpg",
+      "url": "https://aboutsulthan.vercel.app/blog/click-to-whatsapp-ads-setup/",
+      "mainEntityOfPage": "https://aboutsulthan.vercel.app/blog/click-to-whatsapp-ads-setup/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://aboutsulthan.vercel.app/#person",
+        "name": "Sulthan K S",
+        "jobTitle": "Digital marketer",
+        "url": "https://aboutsulthan.vercel.app/",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Al Aseel Business Hub"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/sulthan-ks/",
+          "https://www.instagram.com/_.sulth4n._/"
+        ]
+      },
+      "publisher": {
+        "@id": "https://aboutsulthan.vercel.app/#person"
+      },
+      "inLanguage": "en",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Click-to-WhatsApp ads"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Ads Manager"
+        },
+        {
+          "@type": "Thing",
+          "name": "WhatsApp Business"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aboutsulthan.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://aboutsulthan.vercel.app/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to set up click-to-WhatsApp ads, step by step",
+          "item": "https://aboutsulthan.vercel.app/blog/click-to-whatsapp-ads-setup/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which objective should I choose for WhatsApp ads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with Engagement, with WhatsApp as the messaging app and conversations as the goal. Leads and Sales can also send people to WhatsApp and are worth testing later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run WhatsApp ads without a website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The ad opens a chat directly, so you need a Facebook Page and a WhatsApp Business number, not a website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is WhatsApp not showing in Ads Manager?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common reason is that the number isn't linked to the Facebook Page you chose for the ad. Link it in the Page settings, then reload Ads Manager."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I spend on click-to-WhatsApp ads at first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most small UAE businesses, about AED 2,000–5,000 over the first month. Keep it in one or two ad sets so each gets enough chats to learn from."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../../" aria-label="Sulthan K S, home"><img src="../../images/avatar-112.webp" alt="" width="30" height="30" /><span>Sulthan K S</span></a>
+        <a class="btn btn-sm" href="https://wa.me/971503922605?text=Hi%20Sulthan%2C%20I%20read%20your%20WhatsApp%20ads%20setup%20guide." target="_blank" rel="noopener noreferrer">Let's talk</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Blog</a> / Click-to-WhatsApp setup</nav>
+      <article class="article">
+        <h1>How to set up <em>click-to-WhatsApp ads</em>, step by step</h1>
+        <p class="byline">By Sulthan K S, digital marketer in Dubai · 27 December 2026 · 4 min read</p>
+
+        <div class="answer">
+          <p><strong>Short answer:</strong> link your WhatsApp Business number to your Facebook Page, create an <strong>Engagement</strong> campaign in Meta Ads Manager, choose <strong>WhatsApp</strong> as the messaging app, write a pre-filled first message, and publish. The setup is quick. Your first message and how fast you reply decide the result.</p>
+        </div>
+
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Link the WhatsApp number to your Page <strong>before</strong> you open Ads Manager.</li>
+          <li>Optimise for <strong>conversations</strong>, not link clicks.</li>
+          <li>Write a first message that tells you what the person wants.</li>
+          <li>Label every chat, so you can count <strong>customers</strong> and not only chats.</li>
+        </ul>
+
+        <h2>What you need first</h2>
+        <ul>
+          <li>A Facebook Page you manage, and an Instagram account if you want ads there</li>
+          <li>The WhatsApp Business app on a number your team answers</li>
+          <li>An ad account in your own business's name, with a payment method added</li>
+          <li>One clear offer and two or three short videos or images</li>
+          <li>Someone free to reply while the ads run</li>
+        </ul>
+        <p>You don't need the WhatsApp Business API to start. It helps later, when several people answer the same number.</p>
+
+        <h2>Step 1: Link WhatsApp to your Facebook Page</h2>
+        <p>In your Page settings, find the linked accounts section, choose WhatsApp, enter your number and confirm the code. If you skip this, WhatsApp may not show as an option when you build the ad.</p>
+
+        <h2>Step 2: Create the campaign</h2>
+        <p>In Ads Manager, click <strong>Create</strong> and choose <strong>Engagement</strong>. Meta also allows Leads, Sales and Traffic for WhatsApp ads (<a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads/click-to-whatsapp" target="_blank" rel="noopener noreferrer">Meta's list</a>). I'd avoid Traffic to begin with: it's easy to end up paying for taps instead of chats.</p>
+
+        <h2>Step 3: Choose WhatsApp in the ad set</h2>
+        <p>Under conversion location, pick <strong>Messaging apps</strong> and select <strong>WhatsApp</strong>. Untick Messenger and Instagram unless someone really checks those inboxes. Then check that the performance goal is to get more conversations.</p>
+        <p>Set the location to where you can serve people. If you only work in Dubai and Sharjah, don't target the whole UAE.</p>
+
+        <h2>Step 4: Set the budget and schedule</h2>
+        <p>Start with one campaign and one or two ad sets, and split less than you want to. AED 100 a day in one ad set teaches you more than AED 20 a day in five.</p>
+        <p>In my 2026 campaigns for a Dubai business-setup company, a conversation cost <strong>AED 2.28–7.74</strong>. Here is <a href="../whatsapp-leads-cost-uae/">where that number comes from</a>. Run the ads for at least a week before judging them.</p>
+
+        <h2>Step 5: Make the ad</h2>
+        <ul>
+          <li><strong>Show a person.</strong> In my campaigns, someone talking to camera in the audience's own language brought the cheapest chats.</li>
+          <li><strong>Say the offer in the first line.</strong> Most people won't tap "See more".</li>
+          <li><strong>Answer the first question people ask.</strong> If it's always price, give a starting price.</li>
+          <li><strong>Upload vertical video</strong> for Reels and Stories.</li>
+        </ul>
+
+        <h2>Step 6: Write the first message</h2>
+        <p>This is the step most people leave on the default. When someone taps your ad, WhatsApp opens with a message already typed. "Hello! Can I get more info on this?" tells your team nothing. Give people two or three choices that sort them for you:</p>
+        <div class="table-wrap fit">
+          <table>
+            <thead><tr><th scope="col">Business</th><th scope="col">Weak</th><th scope="col">Better</th></tr></thead>
+            <tbody>
+              <tr><td>Business setup</td><td>Can I get more info?</td><td>I want a mainland licence price</td></tr>
+              <tr><td>Clinic</td><td>Hello</td><td>I want to book a check-up this week</td></tr>
+              <tr><td>Training institute</td><td>Tell me more</td><td>When does the next batch start?</td></tr>
+              <tr><td>Home cleaning</td><td>I am interested</td><td>I need a deep clean for a 2-bedroom flat</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Step 7: Get WhatsApp ready for the chats</h2>
+        <p>In the WhatsApp Business app, set these up before you publish:</p>
+        <ul>
+          <li>A <strong>greeting message</strong> that asks one useful question</li>
+          <li>An <strong>away message</strong> with the time you'll be back</li>
+          <li><strong>Quick replies</strong> for price, location and documents</li>
+          <li><strong>Labels</strong>: New lead, Qualified, Sold, Not a fit</li>
+        </ul>
+        <p>Then test it. Send the first message from another phone and see how long your own team takes to answer.</p>
+
+        <h2>Step 8: Publish, then count the right thing</h2>
+        <p>Meta reports <strong>messaging conversations started</strong>. That's the number of chats, not customers. Once a week, count your labels and work out two costs: spend divided by qualified chats, and spend divided by sales.</p>
+        <p>An ad with cheap chats and no sales is losing. An ad with dearer chats that buy is winning. You only see the difference if you label the chats.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+          <li><strong>Turning ads off after two days.</strong> The first days are the noisiest.</li>
+          <li><strong>Changing something every day.</strong> Big edits can restart Meta's learning.</li>
+          <li><strong>Running ads when nobody replies.</strong> A chat answered tomorrow is mostly a lost chat.</li>
+          <li><strong>Using a personal number.</strong> Your leads leave when that person does.</li>
+        </ul>
+        <p>If you'd rather hand this over, I set up and run <a href="../../whatsapp-lead-generation-uae/">click-to-WhatsApp campaigns for UAE businesses</a>.</p>
+        <section class="faq">
+          <h2>Common questions</h2>
+          <details>
+            <summary>Which objective should I choose for WhatsApp ads?</summary>
+            <p>Start with Engagement, with WhatsApp as the messaging app and conversations as the goal. Leads and Sales can also send people to WhatsApp and are worth testing later.</p>
+          </details>
+          <details>
+            <summary>Can I run WhatsApp ads without a website?</summary>
+            <p>Yes. The ad opens a chat directly, so you need a Facebook Page and a WhatsApp Business number, not a website.</p>
+          </details>
+          <details>
+            <summary>Why is WhatsApp not showing in Ads Manager?</summary>
+            <p>The most common reason is that the number isn't linked to the Facebook Page you chose for the ad. Link it in the Page settings, then reload Ads Manager.</p>
+          </details>
+          <details>
+            <summary>How much should I spend on click-to-WhatsApp ads at first?</summary>
+            <p>For most small UAE businesses, about AED 2,000–5,000 over the first month. Keep it in one or two ad sets so each gets enough chats to learn from.</p>
+          </details>
+        </section>
+        <aside class="author" aria-label="About the author">
+          <img src="../../images/avatar-112.webp" alt="" width="56" height="56" />
+          <p><strong>Sulthan K S</strong> is a digital marketer in Dubai and Head of Digital Marketing at Al Aseel Business Hub. Since 2022 he has run Meta, Google and Snapchat campaigns for 20+ brands, and trained students in performance marketing at Dotin Digital Academy. <a href="../../">More about Sulthan</a></p>
+        </aside>
+      </article>
+
+      <section class="end card">
+        <h2>Stuck on a step?</h2>
+        <p class="muted">Send me a screenshot. I'll tell you what's wrong, or set it up for you.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://wa.me/971503922605?text=Hi%20Sulthan%2C%20I%20read%20your%20WhatsApp%20ads%20setup%20guide." target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
+          <a class="btn btn-ghost" href="../">More articles</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Sulthan K S · Digital marketer in Dubai</span>
+        <span><a href="../../">Home</a> · <a href="../">Blog</a> · <a href="../../whatsapp-lead-generation-uae/">WhatsApp leads</a> · <a href="../../sitemap/">Sitemap</a> · <a href="mailto:sulthansalavudeen@gmail.com">Email</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
