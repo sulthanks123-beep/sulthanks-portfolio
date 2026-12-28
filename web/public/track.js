@@ -23,7 +23,10 @@
     document.head.appendChild(s)
   }
   window.dataLayer = window.dataLayer || []
-  window.gtag = function () { window.dataLayer.push(arguments) }
+  window.gtag = function (type, name, data) {
+    window.dataLayer.push(arguments)
+    if (name === 'generate_lead') window.clarity('event', 'lead_' + data.method) // same leads in Clarity
+  }
   window.gtag('js', new Date())
   window.gtag('config', GA)
   load('https://www.googletagmanager.com/gtag/js?id=' + GA)
