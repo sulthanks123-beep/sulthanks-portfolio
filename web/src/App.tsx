@@ -80,7 +80,6 @@ function Hero({ lang }: { lang: Lang }) {
               target="_blank"
               rel="noopener"
               data-magnetic
-              onClick={() => window.gtag?.('event', 'generate_lead', { method: 'hero_cta' })}
             >
               Get a free ad review
             </a>

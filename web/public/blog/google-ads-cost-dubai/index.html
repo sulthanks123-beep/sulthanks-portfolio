@@ -2,30 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Google tag (Google Analytics) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3B0C7GRZFZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-3B0C7GRZFZ');
-      // count WhatsApp, call and email link clicks as leads
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[href]');
-        if (!a) return;
-        var h = a.getAttribute('href');
-        var m = h.indexOf('wa.me') > -1 ? 'whatsapp' : h.indexOf('tel:') === 0 ? 'phone' : h.indexOf('mailto:') === 0 ? 'email' : '';
-        if (m) gtag('event', 'generate_lead', { method: m });
-      });
-    </script>
-    <!-- Microsoft Clarity (heatmaps + session recordings) -->
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "z9dxc50y9x");
-    </script>
+    <!-- Google Analytics + Clarity + click tracking -->
+    <script async src="/track.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>How Much Do Google Ads Cost in Dubai? (2026 Guide)</title>
     <meta name="description" content="Published click prices for Dubai run from AED 3 to AED 75. See why, how to work out your own cost per lead, and what budget to start with." />

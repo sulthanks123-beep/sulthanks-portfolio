@@ -455,7 +455,7 @@ function Contact() {
     e.preventDefault()
     const url = `${CONTACT.whatsapp}?text=${encodeURIComponent(whatsappText(lead))}`
     // open straight from the click so browsers don't block it; fall back to same-tab
-    window.gtag?.('event', 'generate_lead', { method: 'contact_form' })
+    window.gtag?.('event', 'generate_lead', { method: 'contact_form', button: 'Send on WhatsApp' })
     const win = window.open(url, '_blank')
     if (win) win.opener = null
     else window.location.href = url
@@ -554,9 +554,9 @@ export default function Extras() {
       <Silk />
       <TiltedBands />
       <Cases />
+      <Faq />
       <Services />
       <Process />
-      <Faq />
       <Creatives />
       <Testimonials />
       <ScrollBanner text="Let's grow your brand" />

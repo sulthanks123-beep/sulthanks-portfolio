@@ -258,10 +258,30 @@ function Entry({ entry, index }: { entry: ResumeEntry; index: number }) {
   )
 }
 
+// Results and services within a thumb's reach of the hero. It sits in the section's empty top
+// padding, so nothing moves and the camera path (tied to the entries' positions) stays the same.
+function QuickLinks() {
+  return (
+    <nav className="quick" aria-label="Results and services">
+      <div className="quick-row">
+        <a href="results/#al-aseel"><b>AED 2.28</b> per WhatsApp chat, at best</a>
+        <a href="results/#wayhomes"><b>₹6.5M</b> store sales, WayHomes</a>
+        <a href="results/#dotin"><b>14.39%</b> Google ad click rate</a>
+      </div>
+      <div className="quick-row">
+        <a href="meta-ads-dubai/">Meta Ads</a>
+        <a href="google-ads-dubai/">Google Ads</a>
+        <a href="whatsapp-lead-generation-uae/">WhatsApp leads</a>
+      </div>
+    </nav>
+  )
+}
+
 export default function Resume({ lang }: { lang: 'en' | 'zh' }) {
   const data = RESUME[lang]
   return (
     <section className="resume" lang={lang}>
+      <QuickLinks />
       <RevealText className="resume-title" text={data.title} />
       <div className="timeline">
         {data.entries.map((e, i) => (

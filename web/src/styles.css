@@ -289,6 +289,56 @@ canvas {
   border-color: rgba(244, 241, 234, 0.3);
 }
 
+/* ---------- Results and services links in the résumé's top padding (Resume.tsx) ---------- */
+.quick {
+  /* zero height and lifted into the 20vh top padding, on the same column as the title */
+  position: relative;
+  top: calc(-20vh + 8px);
+  height: 0;
+  width: min(480px, 90vw);
+  margin: 0 6vw 0 auto;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.quick-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.quick a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 10, 26, 0.72);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.quick a b {
+  font-size: clamp(14px, 4.4vw, 17px);
+  white-space: nowrap;
+}
+.quick-row + .quick-row a {
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+/* short phones: the padding only has room for the results row */
+@media (max-width: 640px) and (max-height: 700px) {
+  .quick-row + .quick-row {
+    display: none;
+  }
+}
+.quick a:hover {
+  border-color: var(--accent-2);
+}
+
 /* ---------- 履历时间轴 ---------- */
 .resume {
   /* 正文与 resume 间距拉大约一倍 */
@@ -1990,6 +2040,7 @@ canvas {
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .fnav-link {
@@ -2057,7 +2108,8 @@ canvas {
 
   /* keep the menu narrow on phones */
   .fnav-links li:nth-child(1),
-  .fnav-links li:nth-child(5) {
+  .fnav-links li:nth-child(2),
+  .fnav-links li:nth-child(6) {
     display: none;
   }
 

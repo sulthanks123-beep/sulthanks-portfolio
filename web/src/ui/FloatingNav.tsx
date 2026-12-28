@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { scrollToEl } from './smoothScroll'
+import { CONTACT } from '../data/extras'
+
+// phones: the contact section is a long way down, so the button opens WhatsApp directly
+const PHONE = window.matchMedia('(max-width: 560px)').matches
 
 // Floating glass menu: appears after the hero, highlights the section in view,
 // and scrolls smoothly to each one. Sections are found by selector, so the
@@ -9,6 +13,7 @@ const LINKS = [
   { label: 'About', sel: '.hero' },
   { label: 'Résumé', sel: '.resume' },
   { label: 'Works', sel: '.works' },
+  { label: 'Results', sel: '#case-studies' },
   { label: 'Services', sel: '#services' },
   { label: 'Process', sel: '#process' },
 ]
@@ -70,9 +75,15 @@ export default function FloatingNav() {
               </li>
             ))}
           </ul>
-          <button type="button" data-magnetic className={`fnav-cta${active === 'Contact' ? ' is-active' : ''}`} onClick={() => go('#contact')}>
-            Let's talk
-          </button>
+          {PHONE ? (
+            <a className="fnav-cta" href={`${CONTACT.whatsapp}?text=${encodeURIComponent('Hi Sulthan, I found you through your website.')}`} target="_blank" rel="noopener">
+              WhatsApp
+            </a>
+          ) : (
+            <button type="button" data-magnetic className={`fnav-cta${active === 'Contact' ? ' is-active' : ''}`} onClick={() => go('#contact')}>
+              Let's talk
+            </button>
+          )}
           <span className="fnav-progress" aria-hidden="true" />
         </motion.nav>
       )}
