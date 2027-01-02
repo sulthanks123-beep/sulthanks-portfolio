@@ -12,7 +12,7 @@ C={
 <div class="a" style="left:612px;top:360px;width:504px;height:370px;background:#120a2a;color:#fff;border-radius:26px;padding:44px"><div style="font:800 46px S;margin-bottom:22px">Google Ads</div>Be there when they search for what you sell</div>'''),
 'whatsapp-leads':('v',T('WhatsApp leads<br>in the UAE','Ads that open a chat with your team')+'''<div class="a" style="left:84px;top:372px;width:600px;background:#fff;color:#120a2a;border-radius:8px 30px 30px 30px;padding:28px 36px;font-size:36px">Hi, I saw your ad on Instagram. Are you open today?</div>
 <div class="a" style="right:84px;top:560px;width:600px;background:#d6ffcf;color:#0c2b0a;border-radius:30px 8px 30px 30px;padding:28px 36px;font-size:36px">Yes, until 9 pm. What are you looking for?</div>'''),
-'ecommerce-ads':('g',T('Ads for online<br>stores','Meta Ads for Shopify brands',1030)+shot('wayhomes/shopify.webp','width:1750px;left:-20px;top:-150px','left:84px;top:360px;width:1200px;height:370px;border-radius:22px 0 0 22px;background:#000')),
+'ecommerce-ads':('g',T('Ads for online<br>stores','Meta Ads for Shopify brands',1030)+shot('wayhomes/shopify.webp','width:1750px;left:-20px;top:-205px','left:84px;top:360px;width:1200px;height:370px;border-radius:22px 0 0 22px;background:#000')),
 'free-review':('g',T('Free check<br>of your ads','Meta Ads and Google Ads',640)+f'<div class="a" style="left:84px;top:380px;font-size:36px;line-height:1.75;width:560px">What is wasting money<br>If your tracking works<br>What to change first</div><img class="a" src="{P}models/avatar.webp" style="height:860px;right:-10px;bottom:-60px">'),
 }
 os.makedirs('prod',exist_ok=True)
